@@ -6,7 +6,7 @@
 window.VigtaInvitation = {
   opslag: 'https://api.vigta.app/rest/v1/rpc/ff_invite_preview',
   offentligNoegle: 'sb_publishable_LiOJGe8GpYXqT8iVSZfS0A_Hj-0Ul2S',
-  appStore: '',
+  appStore: 'https://apps.apple.com/app/id6787775876',
   googlePlay: 'https://play.google.com/store/apps/details?id=dk.exekio.vigta',
   kopiLink: false
 };
