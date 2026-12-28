@@ -75,7 +75,7 @@ kr.forEach((e,k)=>{e.style.top=RY(k)+'px';e.querySelector('em').textContent=VORD
 const skm=E('.as'),raek=E('.as .ud');
 const enes=T=>{const u=T-1.6,t=u<2.6?u:Math.max(2.6,u-.9),pop1=blød(P(t,0,.7)),aab=blød(P(t,1.5,.6)),tilL=blød(P(t,10.1,.8)),lis=blød(P(t,9.9,.45));
 raek.style.opacity=t>0?0:1;skm.style.opacity=1-.72*blød(P(t,.1,.6));kt.style.opacity=t>0?1:0;
-const h=76+320*aab,fra=raek.offsetTop+raek.offsetHeight/2+6-104;kt.style.height=h+'px';kt.style.transform=`translateY(${(fra+(150-fra)*pop1)*(1-aab)}px) scale(${.62+.38*pop1+.04*Math.sin(Math.PI*pop1)})`;
+const h=76+320*aab,fra=252+(raek.offsetTop+raek.offsetHeight/2+6-252)/.88-104;kt.style.height=h+'px';kt.style.transform=`translateY(${(fra+(150-fra)*pop1)*(1-aab)}px) scale(${.62+.38*pop1+.04*Math.sin(Math.PI*pop1)})`;
 kri.style.opacity=P(t,1.9,.4)*(1-P(t,9.6,.3));
 let svaret=0;kr.forEach((e,k)=>{const f=blød(P(t,2.9+k*.38,.6)),v=blød(P(t,5.5+k*.5,.7)),a=e.children[1],g=1-f;if(v>.6)svaret++;
 a.style.transform=g?`translate(${(190+k*22)*g}px,${(58-RY(k))*(1-blød(Math.min(1,P(t,2.9+k*.38,.6)*2)))}px) scale(${1-.2*g})`:'';a.style.zIndex=9-k;e.firstChild.style.opacity=1-P(f,.8,.2);e.querySelector('q').style.transform=`scaleX(${v*VAL[k]/5})`;e.querySelector('em').style.opacity=P(v,.6,.4)});

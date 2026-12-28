@@ -7,6 +7,9 @@
 .tb .bu summary{margin:0}.tb .bu i{background:#14181B}.tb .bu div{left:0;right:0;top:72px}
 .tb a:focus-visible,.tb summary:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
 .fv .sec.top{padding-top:72px!important}[id=paa-arbejde]{scroll-margin-top:-30px}
+/* Kortene foran telefonerne: samlet 12 % mindre, så telefonen ses (Mikael 28.12.2026) */
+.mn{position:absolute;inset:0;transform:scale(.88);transform-origin:50% 45%}.mn.mt{transform:scale(.92);transform-origin:44% 36%}
+@media (max-width:759px){#topkort{zoom:.9}.fv .sec.top .in h1{margin-bottom:18px}.fv .sec.top .in .pr{margin-top:24px}}
 @media (min-width:760px){
 .tb{left:20px;right:20px;top:12px;height:72px;border-radius:36px;padding:0 16px 0 26px}.tb .navn{margin-right:26px}.tb .navn img{width:132px}
 .tb .bu{display:none}.tb .fan{display:flex;gap:4px;margin-right:auto}.tb .fan a{padding:9px 15px;border-radius:20px;white-space:nowrap}.tb .fan a:hover{background:rgba(20,24,27,.06)}.tb .fan a[aria-current]{background:rgba(20,24,27,.09)}

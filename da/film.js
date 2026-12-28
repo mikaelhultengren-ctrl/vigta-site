@@ -21,7 +21,7 @@ const sk=(e,s)=>e.style.boxShadow=`0 0 0 .5px rgba(20,24,27,.07),0 ${L(5,16,s)}p
 const B=document.createElement('div');B.style.cssText='position:absolute;right:9px;top:4px;width:62px;height:52px;border-radius:15px';B.innerHTML='<s style="position:absolute;inset:0;border-radius:15px;background:#E6E4DE"></s><div style="position:absolute;left:0;right:0;top:0;bottom:0">'+[['#DB5548',21,8],['#3E9280',33,8],['#B9822B',21,20],['#85868F',33,20]].map(([c,x,y])=>`<em style="position:absolute;left:${x}px;top:${y}px;width:9px;height:9px;border-radius:50%;background:${c}"></em>`).join('')+'<u style="position:absolute;left:0;right:0;top:32px;text-align:center;font:600 12px/16px F;color:#6B6459;text-decoration:none">Prioriter</u></div>';K.append(B);
 const TOP=448;
 const AN=(l,y=12)=>l.map((p,i)=>`<img src="b/film-${p.slice(2)}.webp" style="position:absolute;right:${15+(l.length-1-i)*30}px;top:${y}px;width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px var(--k)">`).join('');
-const AF=(n,t,l,h=56)=>`<div style="position:absolute;left:12px;top:10px;width:5px;height:${h-20}px;border-radius:3px;background:#55A63C"></div><span style="left:30px;top:${h>60?9:5}px">${n}</span><span style="left:30px;top:${h>60?35:30}px;font:600 14px/19px F;color:#3F5A38">${t}</span>`+AN(l,(h-36)/2);
+const AF=(n,t,l,h=56)=>`<div style="position:absolute;left:12px;top:10px;width:5px;height:${h-20}px;border-radius:3px;background:#55A63C"></div><span style="left:30px;top:${h>60?9:5}px">${n}</span><span style="left:30px;top:${h>60?35:30}px;font:600 15px/19px F;color:#3F5A38">${t}</span>`+AN(l,(h-36)/2);
 const D=[[AF('Teammøde','10.00-12.00',['p-taler3','p-jonas'],88),1],[`<i></i><span>Køb kage</span>`+AN(['p-peter'],10),0],[AF('Svømning','17.00-18.00',[]),1]].map(([h,a])=>{const e=ny('c',h);e.style.height=(h.includes('12.00')?88:56)+'px';if(!a)[...e.children].slice(0,2).forEach(m=>m.style.marginTop='-2px');e.style.setProperty('--k',a?'#DDF1D3':'#fff');if(a)e.style.background='#DDF1D3';return e});
 A[1].innerHTML+=AN(['p-peter']);A[2].innerHTML+=AN(['p-jonas']);A.forEach(e=>e.style.setProperty('--k','#fff'));
 const ID=ny('','I dag');ID.style.cssText='position:absolute;left:34px;top:433px;font:700 20px/26px F';
@@ -37,6 +37,9 @@ const S0=8.35,TA=9.15,TY=2.25,HI=11.95,KO=12.55,FL=13.95,SE=15.4;
 // hvor mange tegn der er sagt: lille pause efter "12,"
 const sagt=t=>{const u=t-TA,a=28/27;return u<a?u*27:u<a+.3?28+(u-a)/.1:u<a+.5?31:31+(u-a-.5)*27};
 const KA=document.createElement('img');KA.src='b/film-k.webp';rod.querySelector('.t').insertBefore(KA,rod.querySelector('.t u'));
+// kortene er 15 % mindre og telefonen 10 % større end i det oprindelige forløb: hvert element flyttes og skaleres samlet, m=1 er foran telefonen, m=0 er på dens skærm
+const TK=1.1,KK=.85,tlf=rod.querySelector('.t');tlf.style.transformOrigin='50% 0';tlf.style.scale=TK;
+const ret=l=>l.forEach(([es,f])=>{const m=f(),k=TK+(KK-TK)*m,cx=201,ty=(1-m)*(424-424*TK)+m*(608-585*KK);es.flat().forEach(e=>{const w=e.offsetWidth,h=e.offsetHeight,o=(e.style.transformOrigin||'50% 50%').split(' '),v=(q,n)=>q.endsWith('%')?parseFloat(q)/100*n:q==='center'?n/2:parseFloat(q)||0,ox=e.offsetLeft+v(o[0],w),oy=e.offsetTop+v(o[1]||'50%',h);e.style.scale=k;e.style.translate=(cx+(ox-cx)*k-ox)+'px '+(ty+oy*k-oy)+'px'})});
 function tegn(T0){const T=T0<1.75?T0:T0<2.35?1.75:T0-.6;
  const g=io(P(T,.9,.75)),op=io(P(T,1.95,.6)),vk=io(P(T,1.9,.6)),til=ud(P(T,5.5,.5)),slut=io(P(T,5.5,.6));
  X.forEach(e=>e.style.opacity=1-P(T,.9,.25));rod.querySelector('.t img').style.opacity=(1-.5*P(T,.85,.6))*(1-P(T,5.45,.3));KA.style.opacity=.5*P(T,5.45,.3);ID.style.opacity=P(T,5.75,.3);
@@ -65,7 +68,7 @@ function tegn(T0){const T=T0<1.75?T0:T0<2.35?1.75:T0-.6;
   BO.querySelectorAll('a').forEach(a=>{const k=a.dataset.k;if(k=='g'||k=='o'){a.style.background=k=='g'?`rgba(178,222,160,${.75*h})`:`rgba(214,212,205,${.8*h})`;a.style.boxShadow=k=='g'?`0 0 0 2px rgba(178,222,160,${.75*h})`:`0 0 0 2px rgba(214,212,205,${.8*h})`}else a.style.opacity=1-.62*h;if(k=='x')a.style.textDecoration=h>.3?'line-through':'none'})}
  [[N1,484,512,620],[N2,546,576,681]].forEach(([e,y0,y1,yb],k)=>{const p=P(T,KO+.02+k*.12,.45),g=ud(p),f=io(P(T,FL+k*.07,.65));e.style.opacity=(f>=1?d:1)*cl(p*3.5);e.style.transformOrigin='0 0';const sc=L(.78,1,g)*L(1,.435,f);
   e.style.left=L(L(98,29,g),126,f)+'px';e.style.top=L(L(y0,y1,g),pl(yb),f)+'px';e.style.transform=`scale(${sc})`;e.style.zIndex=f>=1?4:9;const q=1-f;e.style.boxShadow=`0 0 0 .5px rgba(20,24,27,.07),0 ${10*q}px ${26*q}px rgba(20,24,27,${.2*q})`});
- rod.querySelector('.t').style.opacity=ud0;const si=P(T,SE+.4,.5),q=ud(si);SI.style.opacity=cl(si*2.5);SI.style.transform=`translateY(${26*(1-q)}px) scale(${.94+.06*q})`;sk(SI,.6);SI.style.zIndex=10;
+ rod.querySelector('.t').style.opacity=ud0;ret([[X,()=>0],[A,()=>g],[[K,...D,H,ID],()=>1-z],[V,()=>1],[[MI,BO,FA],()=>1],[[N1,N2],()=>1-io(P(T,FL,.65))]]);if(g<1)ret([[[K],()=>g]]);const si=P(T,SE+.4,.5),q=ud(si);SI.style.opacity=cl(si*2.5);SI.style.transform=`translateY(${26*(1-q)}px) scale(${.94+.06*q})`;sk(SI,.6);SI.style.zIndex=10;
 }
 
 return tegn})();
