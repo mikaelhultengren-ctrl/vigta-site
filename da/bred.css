@@ -3,7 +3,7 @@
 .tb.rullet,.tb:has(details[open]){background-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px rgba(20,24,27,.08),0 8px 26px rgba(40,34,28,.14)}
 .tb a{color:inherit;text-decoration:none}.tb .navn{display:flex;margin-right:auto}.tb .navn img{display:block;width:120px;height:auto}
 .tb .fan{display:none}
-.tb .gratis{height:38px;padding:0 17px;border-radius:19px;background:#0C8165;color:#fff;font-size:15px;line-height:38px;white-space:nowrap;position:relative}.tb .gratis::after{content:"";position:absolute;inset:-4px 0}
+.tb .gratis{height:38px;padding:0 17px;border-radius:19px;background:#fff;color:#00714F;font-weight:700;font-size:15px;line-height:38px;box-shadow:0 0 0 1px rgba(20,24,27,.08),0 2px 8px rgba(20,24,27,.14);white-space:nowrap;position:relative}.tb .gratis::after{content:"";position:absolute;inset:-4px 0}
 .tb .bu summary{margin:0}.tb .bu i{background:#14181B}.tb .bu div{left:0;right:0;top:72px}
 .tb a:focus-visible,.tb summary:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
 .fv .sec.top{padding-top:72px!important}[id=paa-arbejde]{scroll-margin-top:-30px}

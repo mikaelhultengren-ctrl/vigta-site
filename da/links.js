@@ -3,7 +3,7 @@
 (() => {
 const LINKS={
 tilDigSelv:'/da/til-dig-selv/',
-derhjemme:null,
+derhjemme:'/da/derhjemme/',
 paaArbejde:'/da/#paa-arbejde',
 pris:null,
 prioriterSammen:null,
