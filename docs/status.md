@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 28.12.2026 · Efter Mikaels ja kl. 10.02 i hjemmeside-chatten: linjen "Sådan bruger vi dine kalenderdata" nederst på `/da/` med link til `/da/privatliv/#kalender` (PR 11).
 - 28.12.2026 · Mikael bad 28.12 kl. 09.49 direkte i hjemmeside-chatten om at udgive. Ny dansk forside og `/da/til-dig-selv/` er flettet til main (PR 10, `ef0e9ac`). Butiksadresser mangler i `da/links.js`.
 - 25.11.2026 · Første opgave: Pages-indstilling, de to skjulte mapper og oversigt over sitet. Ingen ændringer på sitet.
 - 25.11.2026 · Mikael gav direkte i chatten sessionen lov til at bruge GitHub-login til `gh` og push.
