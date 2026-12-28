@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 28.12.2026 · Mikaels rettelser kl. 15.47-15.49, udgivet efter hans ja kl. 17.05: sand øverst, hurtigere skift, fast topbjælke med faner og "Prøv gratis" og bredere sider på computer (PR 13, `da/bred.css`).
 - 28.12.2026 · Mikaels rettelser kl. 10.13-10.31, udgivet efter hans ja kl. 10.38: glidende farveskift på `/da/` og `/da/til-dig-selv/`, det indtalte bliver til opgaver, to undertekster, centreret datatekst, gennemsigtigt mærke (PR 12).
 - 28.12.2026 · Efter Mikaels ja kl. 10.02 i hjemmeside-chatten: linjen "Sådan bruger vi dine kalenderdata" nederst på `/da/` med link til `/da/privatliv/#kalender` (PR 11).
 - 28.12.2026 · Mikael bad 28.12 kl. 09.49 direkte i hjemmeside-chatten om at udgive. Ny dansk forside og `/da/til-dig-selv/` er flettet til main (PR 10, `ef0e9ac`). Butiksadresser mangler i `da/links.js`.
