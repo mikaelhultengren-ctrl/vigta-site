@@ -1,0 +1,42 @@
+{
+// baggrundens farve følger det emne, man er nået til
+const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
+const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4DFC4',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+// et afsnits dele toner frem én gang, og først når siden har fået afsnittets farve
+const gemt=new Set;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)emner.forEach((s,i)=>i&&[...s.querySelectorAll(':scope>.wrap>*')].forEach((e,k)=>{if(e.getBoundingClientRect().bottom<0)return;e.classList.add('toner');gemt.add({e,i,k})}));
+const vis=(nr,alt)=>{for(const x of gemt){const t=x.e.getBoundingClientRect().top;if(x.i>nr||(t>innerHeight*.94&&!alt))continue;gemt.delete(x);x.e.classList.remove('toner');x.e.animate([{opacity:0},{opacity:1}],{duration:800,delay:120+x.k*90,easing:'ease-out',fill:'backwards'})}};
+let vent=0;
+const farv=()=>{vent=0;const g=innerHeight*(innerWidth>=760&&innerWidth<1050?.6:.74);let nr=0;emner.forEach((e,i)=>{if(e.getBoundingClientRect().top<g)nr=i});const bund=innerHeight+scrollY>=document.documentElement.scrollHeight-4;if(bund)nr=emner.length-1;const f=emner[nr].dataset.f;if(ram.dataset.farve!==f){ram.dataset.farve=f;tema.content=TONE[f];document.documentElement.style.background=TONE[f]}vis(nr,bund)};
+const bed=()=>{if(!vent)vent=requestAnimationFrame(farv)};
+addEventListener('scroll',bed,{passive:true});addEventListener('resize',bed);farv();
+
+const blød=x=>x<.5?4*x**3:1-(2-2*x)**3/2,P=(t,a,d)=>Math.max(0,Math.min(1,(t-a)/d)),spring=x=>x>=1?1:1-Math.pow(1-x,3)*Math.cos(x*4.2);
+// hver scene kører én gang, når den er kommet til syne, og bliver stående på det sidste billede
+const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const io=new IntersectionObserver(l=>{if(!l.at(-1).isIntersecting)return;io.disconnect();let t0;const trin=n=>{t0??=n;const t=Math.min((n-t0)/1000,slut);if(!window.stopScener)male(t);if(t<slut)requestAnimationFrame(trin)};requestAnimationFrame(trin)},{threshold:del});io.observe(e)};
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],prøv=window.prøv={};
+const kør=(navn,e,male,slut,del)=>{prøv[navn]=male;scene(e,male,slut,del)};
+const klaret=(r,f)=>{$('i svg',r).style.opacity=f;$('span',r).style.opacity=1-.5*f};
+// toppen: kortet vokser ud af telefonen, og én opgave er klaret
+{const k=$('#topkort'),r=$$('.op2',k);kør('top',k.parentNode,t=>{const v=P(t,.6,.6);k.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';k.style.opacity=P(t,.6,.12);klaret(r[0],blød(P(t,2.3,.35)))},2.8,.5)}
+// kalenderen: tre kilder lægger sig i samme dag
+{const k=$('#kal'),kil=$$('.kilder span',k);kør('kal',k,t=>kil.forEach((e,n)=>{const a=.7+n*1.25,v=blød(P(t,a,.35));e.style.background=`color-mix(in srgb,#DDF1D3 ${v*100}%,#fff)`;$$('.q'+n,k).forEach((x,j)=>{const f=blød(P(t,a+.2+j*.22,.6)),z=e.offsetTop+e.offsetHeight-x.parentNode.offsetTop-x.offsetTop;x.style.opacity=P(t,a+.2+j*.22,.25);x.style.transform=f<1?`translateY(${z*(1-f)}px) scale(${.7+.3*f})`:'';x.style.zIndex=f<1?3:''})}),4.8,.5)}
+// spørgsmålet skrives, hullet findes, og træningen lægges ind
+{const k=$('#spoerg'),b=k.parentNode,sp=$('.sp',b),p=$('p',sp),bog=[];[...p.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const c of n.data){const s=document.createElement('span');s.textContent=c;f.append(s);bog.push(s)}n.replaceWith(f)});
+const hul=$('.hul',k),tr=$('.tr2',k),kn=$('.kn2',k),kb=$$('b',kn),ov=$('.ov',k),A=1+bog.length*.05+.5;
+kør('spoerg',b,t=>{const v=P(t,.35,.55);sp.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';sp.style.opacity=P(t,.35,.12);bog.forEach((s,i)=>s.style.opacity=t>=1+i*.05?1:0);
+const f=blød(P(t,A,.5));k.style.opacity=f;k.style.transform=f<1?`translateY(${24*(1-f)}px)`:'';const h=blød(P(t,A+.8,.45)),l=blød(P(t,A+3.1,.4));hul.style.opacity=h*(1-l);hul.style.transform=`scaleY(${.4+.6*h})`;ov.style.opacity=.0+h;tr.style.opacity=l;
+const y=Math.sin(Math.PI*P(t,A+2.75,.3));kn.style.transform=`scale(${1-.05*y})`;kn.style.opacity=h;kb[0].style.opacity=1-P(t,A+3.1,.18);kb[1].style.opacity=P(t,A+3.28,.2)},A+3.8,.6)}
+// brevet: billedet tages, ordene findes, og de bliver til en aftale og to opgaver
+{const k=$('#brev'),b=k.parentNode,em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);
+kør('brev',b,t=>{const s=blød(P(t,.7,.6));kam.style.opacity=P(t,.7,.3)*(1-P(t,1.9,.3));kam.style.transform=`scale(${1.12-.12*s})`;bl.style.opacity=.9*P(t,1.5,.06)*(1-P(t,1.58,.35));em.forEach((e,n)=>e.style.setProperty('--m1',blød(P(t,2.2+n*.55,.45))));
+k.style.opacity=1-.4*blød(P(t,4.2,.5));k.style.scale=1-.05*blød(P(t,4.2,.5));fu.forEach((e,n)=>{const f=blød(P(t,4.3+n*.4,.75)),y1=342+n*74,y0=em[n].offsetTop+16-14;e.style.top=y1+'px';e.style.opacity=P(t,4.3+n*.4,.2);e.style.transform=f<1?`translateY(${(y0-y1)*(1-f)}px) scale(${.7+.3*f})`:''})},6.1,.6)}
+// påmindelsen
+{const k=$('#husk'),b=k.parentNode;kør('husk',b,t=>{const f=P(t,1,.6);k.style.opacity=P(t,1,.2);k.style.transform=f<1?`translateY(${-40*(1-spring(f))}px) scale(${.92+.08*spring(f)})`:''},1.8,.6)}
+// det, man ikke nåede, står stille, til man selv flytter det
+{const k=$('#naa'),d=$$('.dagn p',k),r=$$('.op3',k),m=(e,liste)=>{const s=$('small',e);s.textContent='';return liste.map(x=>{const b=document.createElement('b');b.textContent=x;s.append(b);return b})},M=[m(r[0],['I dag','I går']),m(r[1],['I dag','I går','Lørdag']),m(r[2],['I dag','I går','I dag']),m(r[3],['I dag','I går'])];
+const skift=(l,n,f)=>l.forEach((b,i)=>b.style.opacity=i===n?Math.max(0,2*f-1):i===n-1?Math.max(0,1-2*f):0);
+kør('naa',k,t=>{klaret(r[0],blød(P(t,.8,.3)));klaret(r[3],blød(P(t,1.4,.3)));const n=blød(P(t,2.5,.5));d[0].style.opacity=1-P(t,2.5,.25);d[1].style.opacity=P(t,2.75,.25);
+const v=blød(P(t,2.75,.45));[0,3].forEach(i=>{r[i].style.opacity=1-v;M[i].forEach((b,j)=>b.style.opacity=j?0:1)});r[1].style.transform=r[2].style.transform=`translateY(${-62*v}px)`;k.style.height=(18+28+16+248-124*v)+'px';
+[1,2].forEach((i,j)=>{const a=5+j*1.2,l=M[i],g=P(t,a+.15,.3),u=P(t,2.75,.3);t<a?skift(l,1,u):skift(l,2,g);const tr=P(t,a-.15,.2)*(1-P(t,a+.4,.3));r[i].style.background=tr?`rgba(233,230,223,${tr})`:'';$('span',r[i]).style.color=`color-mix(in srgb,#777B79 ${100*u*(1-g)}%,#14181B)`})},7.2,.6)}
+}
