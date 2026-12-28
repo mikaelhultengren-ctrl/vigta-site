@@ -2,11 +2,18 @@
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
 const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4DFC4',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
-// et afsnits dele toner frem én gang, og først når siden har fået afsnittets farve
-const gemt=new Set;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)emner.forEach((s,i)=>i&&[...s.querySelectorAll(':scope>.wrap>*')].forEach((e,k)=>{if(e.getBoundingClientRect().bottom<0)return;e.classList.add('toner');gemt.add({e,i,k})}));
-const vis=(nr,alt)=>{for(const x of gemt){const t=x.e.getBoundingClientRect().top;if(x.i>nr||(t>innerHeight*.94&&!alt))continue;gemt.delete(x);x.e.classList.remove('toner');x.e.animate([{opacity:0},{opacity:1}],{duration:800,delay:120+x.k*90,easing:'ease-out',fill:'backwards'})}};
-let vent=0;
-const farv=()=>{vent=0;const g=innerHeight*(innerWidth>=760&&innerWidth<1050?.6:.74);let nr=0;emner.forEach((e,i)=>{if(e.getBoundingClientRect().top<g)nr=i});const bund=innerHeight+scrollY>=document.documentElement.scrollHeight-4;if(bund)nr=emner.length-1;const f=emner[nr].dataset.f;if(ram.dataset.farve!==f){ram.dataset.farve=f;tema.content=TONE[f];document.documentElement.style.background=TONE[f]}vis(nr,bund)};
+// Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
+// Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
+const FT=800,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
+if(!stille)emner.forEach((s,i)=>i&&[...s.querySelectorAll(':scope>.wrap>*')].forEach((e,k)=>{if(e.getBoundingClientRect().bottom<0)return;e.classList.add('toner');gemt.add({e,i,k})}));
+let vent=0,faerdig=0,tone=null,ur=0;
+const vis=(nr,alt)=>{const nu=performance.now();for(const x of gemt){const t=x.e.getBoundingClientRect().top;if(x.i>nr||(t>innerHeight*.96&&!alt))continue;gemt.delete(x);const delay=Math.max(60,faerdig-nu)+x.k*110;x.e.klar=nu+delay;x.e.classList.remove('toner');x.e.animate([{opacity:0},{opacity:1}],{duration:700,delay,easing:'ease-out',fill:'backwards'})}};
+const tal=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+// Safaris bjælker følger med i samme tempo
+const bjaelke=til=>{cancelAnimationFrame(ur);const fra=tone,t0=performance.now(),trin=n=>{const p=Math.min(1,Math.max(0,(n-t0)/FT)),v=p*p*(3-2*p);tone=fra.map((c,i)=>c+(til[i]-c)*v);tema.content='rgb('+tone.slice(0,3).map(Math.round)+')';document.documentElement.style.backgroundColor='rgb('+tone.slice(3).map(Math.round)+')';if(p<1)ur=requestAnimationFrame(trin)};trin(t0+(stille?FT:0));};
+const skift=f=>{const foerst=!tone,til=[...tal(TONE[f]),...tal(f==='himmel'?'#DDEEF7':TONE[f])];ram.dataset.farve=f;if(foerst)tone=til;const l=document.createElement('div');l.className=f;lag.append(l);const ryd=()=>{while(lag.firstChild!==l&&l.parentNode)lag.firstChild.remove()};
+if(foerst||stille)ryd();else{l.animate([{opacity:0},{opacity:1}],{duration:FT,easing:'ease-in-out'}).onfinish=ryd;faerdig=performance.now()+FT*.85}bjaelke(til)};
+const farv=()=>{vent=0;const g=innerHeight*(innerWidth>=760&&innerWidth<1050?.62:.7);let nr=0;emner.forEach((e,i)=>{if(e.getBoundingClientRect().top<g&&(i<2||nr===i-1))nr=i});if(scrollY<24)nr=0;const bund=innerHeight+scrollY>=document.documentElement.scrollHeight-4;if(bund)nr=emner.length-1;const f=emner[nr].dataset.f;if(!tone||ram.dataset.farve!==f)skift(f);vis(nr,bund)};
 const bed=()=>{if(!vent)vent=requestAnimationFrame(farv)};
 addEventListener('scroll',bed,{passive:true});addEventListener('resize',bed);farv();
 
@@ -31,27 +38,35 @@ lo.style.opacity=P(t,LISTE+.12,.14);const s=1.1-.1*o-.02*Math.sin(q*Math.PI),k=l
 
 // hver scene kører én gang, når den er kommet til syne, og bliver stående på det sidste billede
 const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const io=new IntersectionObserver(l=>{if(!l.at(-1).isIntersecting)return;io.disconnect();let t0;const trin=n=>{t0??=n;const t=Math.min((n-t0)/1000,slut);if(!window.stopScener)male(t);if(t<slut)requestAnimationFrame(trin)};requestAnimationFrame(trin)},{threshold:del});io.observe(e)};
+const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const io=new IntersectionObserver(l=>{if(!l.at(-1).isIntersecting)return;io.disconnect();let t0;const del1=e.closest('.sec>.wrap>*'),trin=n=>{if(del1&&(del1.classList.contains('toner')||n<(del1.klar||0))){requestAnimationFrame(trin);return}t0??=n;const t=Math.min((n-t0)/1000,slut);if(!window.stopScener)male(t);if(t<slut)requestAnimationFrame(trin)};requestAnimationFrame(trin)},{threshold:del});io.observe(e)};
 scene(boks.querySelector('.kort'),male,SLUT,.55);
 
 // "Sig det højt": ordene skrives, mens han taler, med pauser hvor han tænker sig om
 const ord=document.querySelector('.ord'),bog=[];
 [...ord.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const c of n.data){const s=document.createElement('span');s.textContent=c;f.append(s);bog.push(s)}n.replaceWith(f)});
 let tid=1;const naar=bog.map((s,i)=>{const p=bog.slice(Math.max(0,i-3),i).map(x=>x.textContent).join('');tid+=.043;if(p.endsWith('...'))tid+=.45;else if(p.endsWith(','))tid+=.15;return tid});
-const bobl=document.querySelector('.bobl'),spring=x=>x>=1?1:1-Math.pow(1-x,3)*Math.cos(x*4.2),skriv=t=>{const v=P(t,.35,.55);bobl.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';bobl.style.opacity=P(t,.35,.12);bog.forEach((s,i)=>s.style.opacity=t>=naar[i]?1:0)};
-scene(bobl.parentNode,skriv,tid+.1,.6);
+const bobl=document.querySelector('.bobl'),ud3=[...document.querySelectorAll('.ud3')],spring=x=>x>=1?1:1-Math.pow(1-x,3)*Math.cos(x*4.2);
+// når han har talt færdig, bliver hver del af sætningen til sit eget kort: to opgaver og en aftale
+const hele=bog.map(x=>x.textContent).join(''),dele=[0,hele.indexOf('og køb'),hele.indexOf('og sæt')],del3=bog.map((x,i)=>i>=dele[2]?2:i>=dele[1]?1:0),LINJE=[29,41,62],B0=tid+.7,BK=k=>B0+k*.6;
+const skriv=t=>{const v=P(t,.35,.55),væk=P(t,BK(2)+.15,.3);bobl.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';bobl.style.opacity=P(t,.35,.12)*(1-væk);const ned=9*blød(P(t,BK(1)-.05,.4));bobl.style.height=46.7+ned+'cqw';ord.style.transform=ned?`translateY(${ned}cqw)`:'';bog.forEach((s,i)=>s.style.opacity=t>=naar[i]?1-P(t,BK(del3[i]),.16):0);
+ud3.forEach((e,k)=>{const f=blød(P(t,BK(k)+.1,.6)),y=24+k*18.2;e.style.top=y+'cqw';e.style.opacity=P(t,BK(k)+.1,.18);e.style.transform=f<1?`translateY(${(LINJE[k]-y)*(1-f)}cqw) scale(${.82+.18*f})`:''})};
+scene(bobl.parentNode,skriv,BK(2)+.9,.6);
 
 // "Samarbejde": kortet Hjemme kommer frem, opgaven får en ansvarlig og trækkes over i kalenderen
-const tt=document.querySelector('.sam .tt'),kort=tt.querySelector('.l0'),til=kort.querySelector('.til'),F=q=>til.querySelector(q),flade=F('.tfl'),lille=F(':scope>div>small'),ans=lille.firstChild,tidE=lille.lastChild,pop=F('.tildel'),valgt=pop.querySelector('.pe0'),andre=[...kort.children].filter(e=>e!==til),bag=tt.querySelector('.bagt'),gl=bag.querySelector('.r0'),kal=tt.querySelector('.kald'),sk2=tt.querySelector('.sk2'),nyE=kal.querySelector('.ny');
-const sted=e=>{let x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;for(;e&&e!==tt;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return[x+w/2,y+h/2]};
+const tt=document.querySelector('.sam .tt'),kort=tt.querySelector('.l0'),til=kort.querySelector('.til'),F=q=>til.querySelector(q),flade=F('.tfl'),lille=F(':scope>div>small'),ans=lille.firstChild,tidE=lille.lastChild,pop=F('.tildel'),valgt=pop.querySelector('.pe0'),andre=[...kort.children].filter(e=>e!==til),bag=tt.querySelector('.bagt'),gl=bag.querySelector('.r0'),kal=tt.querySelector('.kald'),sk2=tt.querySelector('.sk2'),nyE=kal.querySelector('.ny'),loft=document.createElement('div');
+// det, der trækkes, ligner opgaven på listen. Først når det er landet, bliver det til en aftale i kalenderen
+loft.className='fl0 loft';loft.innerHTML='<div class="tr"><i class="ri"></i><div><span>Bestil sommerferie</span><small><b class="av ap16"></b></small></div></div>';tt.append(loft);
+const sted=e=>{let x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;for(;e&&e!==tt;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return[x,y+h/2]};
 const tildel=t=>{const frem=blød(P(t,1.5,.6))-blød(P(t,5.75,.6)),ind=blød(P(t,3,.3)),ud=P(t,4.8,.2),v=P(t,4.05,.15),f=blød(P(t,4.9,.35)),tryk=P(t,2.5,.2),kf=blød(P(t,5.35,.35)),loeft=blød(P(t,5.45,.25)),d=blød(P(t,5.75,1)),land=blød(P(t,6.75,.25));
 kort.style.transform=frem?`scale(${1+.24*frem})`:'';kort.style.zIndex=frem&&t<5.35?5:'';bag.style.opacity=1-.62*frem;const n=1-.72*ind*(1-ud);andre.forEach(e=>e.style.opacity=n);
 pop.style.visibility=ind>0&&ud<1?'visible':'hidden';pop.style.opacity=ind*(1-ud);pop.style.transform=`scale(${.85+.15*ind})`;valgt.firstChild.style.opacity=v;valgt.lastChild.style.opacity=v;
 lille.style.cssText=f<1?`height:${2*.85*f+.12}em;margin-top:${.25*f}em;overflow:${f?'visible':'hidden'}`:'';ans.style.transform=f<1?`scale(${f})`:'';tidE.style.opacity=land;
 flade.style.background='#E9E6DF';flade.style.opacity=tryk*(1-ud);til.style.opacity=1-.65*loeft*(1-land);
 kal.style.opacity=P(t,5.36,.1);[...gl.children].forEach(e=>e.style.opacity=1-P(t,5.2,.14));[...kal.children].forEach(e=>e.style.opacity=P(t,5.4,.25));sk2.style.opacity=kf;gl.style.opacity=kf<1?1:0;
-let m='';if(land<1&&loeft){const p=sted(til),q=sted(nyE),z=1+.24*frem,mx=kort.offsetLeft,my=kort.offsetTop+kort.offsetHeight/2;p[0]=mx+(p[0]-mx)*z;p[1]=my+(p[1]-my)*z;m=`translate(${(p[0]-q[0])*(1-d)}px,${(p[1]-q[1])*(1-d)-Math.sin(d*Math.PI)*14}px) scale(${1+.1*loeft*(1-land)})`}nyE.style.transform=m;nyE.style.opacity=P(t,5.45,.05);nyE.style.background=land<1?`color-mix(in srgb,#DDF1D3 ${land*100}%,#fff)`:'#DDF1D3';nyE.style.boxShadow=land<1?`0 8px 22px rgba(20,24,27,${.26*(1-land)})`:''};
-scene(kort,tildel,7.2,.8);
+const p=sted(til),q=sted(nyE),z=1+.24*frem,mx=kort.offsetLeft,my=kort.offsetTop+kort.offsetHeight/2;p[0]=mx+(p[0]-mx)*z-loft.offsetWidth*.04;p[1]=my+(p[1]-my)*z;const s=z+.06*loeft*(1-d);
+loft.style.transform=`translate(${p[0]+(q[0]-p[0])*d}px,${p[1]+(q[1]-p[1])*d-Math.sin(d*Math.PI)*14-loft.offsetHeight/2}px) scale(${s})`;loft.style.opacity=P(t,5.45,.08)*(1-P(t,6.95,.14));loft.style.boxShadow=`0 8px 22px rgba(20,24,27,${.26*loeft*(1-P(t,6.7,.2))})`;
+nyE.style.background='#DDF1D3';nyE.style.opacity=P(t,6.85,.12);[...nyE.children].forEach(e=>e.style.opacity=P(t,7.08,.18))};
+scene(kort,tildel,7.4,.8);
 
 // "Bliv enige på arbejdet": opgaven fremhæves, fem personer får hver sit kriterium og vurderer det, og opgaven lander i porteføljen
 const enig=document.getElementById('enig'),E=q=>enig.querySelector(q),EA=q=>[...enig.querySelectorAll(q)],kt=E('.kt2'),pt=E('.pt'),kri=E('.kri'),sta=E('.sta'),res=E('.res3'),op=E('.op'),opI=op.lastChild,pl=EA('.kt2>.lr:not(.op)'),kr=EA('.kr3');
