@@ -1,0 +1,25 @@
+/* Fælles for de danske sider: den faste topbjælke og den brede opsætning på computer. Hentes efter sidens egen stil. */
+.tb{position:fixed;z-index:20;left:10px;right:10px;top:8px;height:54px;padding:0 9px 0 16px;box-sizing:border-box;display:flex;align-items:center;gap:6px;border-radius:27px;color:#14181B;font:600 16px/22px Figtree,system-ui,sans-serif;transition:background-color .25s,box-shadow .25s}
+.tb.rullet,.tb:has(details[open]){background-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px rgba(20,24,27,.08),0 8px 26px rgba(40,34,28,.14)}
+.tb a{color:inherit;text-decoration:none}.tb .navn{display:flex;margin-right:auto}.tb .navn img{display:block;height:32px}
+.tb .fan{display:none}
+.tb .gratis{height:38px;padding:0 17px;border-radius:19px;background:#0C8165;color:#fff;font-size:15px;line-height:38px;white-space:nowrap;position:relative}.tb .gratis::after{content:"";position:absolute;inset:-4px 0}
+.tb .bu summary{margin:0}.tb .bu i{background:#14181B}.tb .bu div{left:0;right:0;top:62px}
+.tb a:focus-visible,.tb summary:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
+.fv .sec.top{padding-top:62px!important}[id=paa-arbejde]{scroll-margin-top:-30px}
+@media (min-width:760px){
+.tb{left:20px;right:20px;top:12px;height:64px;border-radius:32px;padding:0 13px 0 24px}.tb .navn{margin-right:26px}.tb .navn img{height:38px}
+.tb .bu{display:none}.tb .fan{display:flex;gap:4px;margin-right:auto}.tb .fan a{padding:9px 15px;border-radius:20px;white-space:nowrap}.tb .fan a:hover{background:rgba(20,24,27,.06)}.tb .fan a[aria-current]{background:rgba(20,24,27,.09)}
+.fv .sec.top{padding-top:88px!important}.fv .sec.top.selvtop>.in{grid-row:1;grid-column:1}.fv .selvtop>.hf{grid-row:1;grid-column:2}}
+@media (min-width:1050px){
+.tb{left:28px;right:28px;padding-left:calc(4vw - 28px)}.tb .gratis{height:42px;line-height:42px;border-radius:21px;padding:0 22px;font-size:16px}
+.fv .sec .wrap{max-width:1640px;padding:0 4vw}.fv .sec.mc .wrap{max-width:1500px}.fv .sec.data .wrap{max-width:1180px}
+.fv .sec:not(.top) h2{font-size:min(5.1vw,88px);line-height:1.06}.fv .sec .tx>p{font-size:min(1.85vw,30px)}
+.fv .sec.top .in h1{font-size:min(7.5vw,132px)}.fv .sec.top .in .ru{font-size:min(2vw,34px)}
+.fv .sec .tt,.fv .sec .fri.valg,.fv .s2:not(.omv) .buer,.fv .pri .buer,.fv .enigs .buer{justify-self:end}
+.fv .sec .fri.tale,.fv .sam .tt,.fv .s2.omv .buer{justify-self:start}
+.fv .sec.top .fri.to,.fv .sec.top .tel2 .film18{margin-right:0}
+.fv .sec.top.selvtop{max-width:1640px}.fv .sec.top.selvtop .in{padding-left:4vw}.fv .sec.top.selvtop .in h1{font-size:min(6.2vw,112px)}.selvtop .hf{max-width:min(43vw,calc(100vh - 190px),680px);margin-right:calc(4vw + 34px)}
+.fv .sec .rk2{max-width:1180px}.fv .rk3{gap:36px}}
+@media (min-width:1500px) and (min-height:860px){.fv .buer{zoom:1.32}.fv .tt{font-size:12.6px}.fv .fri.tale{width:530px}.fv .sec.top .tel2 .film18{width:720px}}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}

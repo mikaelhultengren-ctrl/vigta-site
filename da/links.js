@@ -4,7 +4,7 @@
 const LINKS={
 tilDigSelv:'/da/til-dig-selv/',
 derhjemme:null,
-paaArbejde:null,
+paaArbejde:'/da/#paa-arbejde',
 pris:null,
 prioriterSammen:null,
 hjaelp:'/da/support/',
@@ -17,4 +17,8 @@ googlePlay:null};
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 LINKS.proev=(ios?LINKS.appStore:/Android/.test(ua)?LINKS.googlePlay:null)||'#hent';
 document.querySelectorAll('a[data-link]').forEach(a=>{const k=a.dataset.link,u=LINKS[k];if(u)a.href=u;else if(k!=='appStore'&&k!=='googlePlay')a.style.display='none'});
+// topbjælken får sin lyse flade, når man er rullet ned, og menuen lukker, når man har valgt
+const tb=document.querySelector('.tb'),me=tb&&tb.querySelector('details');
+if(tb){const r=()=>tb.classList.toggle('rullet',scrollY>12);addEventListener('scroll',r,{passive:true});r();
+addEventListener('click',e=>{if(me.open&&(!me.contains(e.target)||e.target.closest('a')))me.open=false})}
 })();
