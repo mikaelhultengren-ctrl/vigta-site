@@ -34,10 +34,11 @@ const hul=$('.hul',k),tr=$('.tr2',k),kn=$('.kn2',k),kb=$$('b',kn),ov=$('.ov',k),
 kør('spoerg',b,t=>{const v=P(t,.35,.55);sp.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';sp.style.opacity=P(t,.35,.12);bog.forEach((s,i)=>s.style.opacity=t>=1+i*.05?1:0);
 const f=blød(P(t,A,.5));k.style.opacity=f;k.style.transform=f<1?`translateY(${24*(1-f)}px)`:'';const h=blød(P(t,A+.8,.45)),l=blød(P(t,A+3.1,.4));hul.style.opacity=h*(1-l);hul.style.transform=`scaleY(${.4+.6*h})`;ov.style.opacity=.0+h;tr.style.opacity=l;
 const y=Math.sin(Math.PI*P(t,A+2.75,.3));kn.style.transform=`scale(${1-.05*y})`;kn.style.opacity=h;kb[0].style.opacity=1-P(t,A+3.1,.18);kb[1].style.opacity=P(t,A+3.28,.2)},A+3.8,.6)}
-// brevet: billedet tages, ordene findes, og de bliver til en aftale og to opgaver
-{const k=$('#brev'),b=k.parentNode,em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);
-kør('brev',b,t=>{const s=blød(P(t,.7,.6));kam.style.opacity=P(t,.7,.3)*(1-P(t,1.9,.3));kam.style.transform=`scale(${1.12-.12*s})`;bl.style.opacity=.9*P(t,1.5,.06)*(1-P(t,1.58,.35));em.forEach((e,n)=>e.style.setProperty('--m1',blød(P(t,2.2+n*.55,.45))));
-k.style.opacity=1-.4*blød(P(t,4.2,.5));k.style.scale=1-.05*blød(P(t,4.2,.5));fu.forEach((e,n)=>{const f=blød(P(t,4.3+n*.4,.75)),y1=342+n*74,y0=em[n].offsetTop+16-14;e.style.top=y1+'px';e.style.opacity=P(t,4.3+n*.4,.2);e.style.transform=f<1?`translateY(${(y0-y1)*(1-f)}px) scale(${.7+.3*f})`:''})},6.1,.6)}
+// brevet: fotoet af bordet, tæt på brevet, billedet tages, ordene findes, og de bliver til en aftale og to opgaver
+{const k=$('#brev'),b=k.parentNode,[tx,ty,cx,cy,Z]=k.dataset.m.split(',').map(Number),vid=$('.vid',k),naer=$('.naer',k),em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);vid.style.transformOrigin=tx+'px '+ty+'px';naer.style.transformOrigin=cx+'px '+cy+'px';
+kør('brev',b,t=>{const p=blød(P(t,1,1.2))*(1-blød(P(t,5.5,.9))),s=Z**p;vid.style.transform=`translate(${(cx-tx)*p}px,${(cy-ty)*p}px) scale(${s})`;naer.style.transform=`translate(${(tx-cx)*(1-p)}px,${(ty-cy)*(1-p)}px) scale(${s/Z})`;naer.style.opacity=t<5.3?P(p,.62,.3):1-P(t,5.3,.25);
+const r=blød(P(t,2.3,.45));kam.style.opacity=P(t,2.3,.3)*(1-P(t,3.4,.3));kam.style.transform=`scale(${1.08-.08*r})`;bl.style.opacity=.9*P(t,3.05,.06)*(1-P(t,3.13,.35));em.forEach((e,n)=>e.style.setProperty('--m1',blød(P(t,3.6+n*.5,.45))));
+fu.forEach((e,n)=>{const f=blød(P(t,5.6+n*.35,.75)),y1=330+n*74;e.style.top=y1+'px';e.style.opacity=P(t,5.6+n*.35,.2);e.style.transform=f<1?`translateY(${(ty-31-y1)*(1-f)}px) scale(${.3+.7*f})`:''})},7.3,.6)}
 // påmindelsen
 {const k=$('#husk'),b=k.parentNode;kør('husk',b,t=>{const f=P(t,1,.6);k.style.opacity=P(t,1,.2);k.style.transform=f<1?`translateY(${-40*(1-spring(f))}px) scale(${.92+.08*spring(f)})`:''},1.8,.6)}
 // det, man ikke nåede, står stille, til man selv flytter det

@@ -1,0 +1,53 @@
+/* Tekstsiderne (hjælp, privatliv, vilkår, slet konto, på nettet) i samme udtryk som de danske sider: Figtree, sand øverst, hvide felter. Lægges efter stil.css. */
+@font-face { font-family: Figtree; font-weight: 400; src: url('/da/f/figtree-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 600; src: url('/da/f/figtree-600.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 700; src: url('/da/f/figtree-700.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 800; src: url('/da/f/figtree-800.woff2') format('woff2'); font-display: swap; }
+
+/* Kun lys udgave, som resten af sitet */
+html:root {
+  --flade: #FBF8F4; --flade-2: #F6F0E7; --kort: #FFFFFF; --skille: #E8E2D8;
+  --tekst: #14181B; --sekundaer: #55504A; --teal-flade: #0C8165; --teal-tekst: #00714F;
+  color-scheme: light; background: #FBF8F4;
+}
+body { background: linear-gradient(#F4DFC4, #FBF8F4 460px) no-repeat #FBF8F4; font-family: Figtree, system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
+.maerke img.logo { display: block; }
+.navn-moerk { display: none; }
+
+.top { border: 0; background: none; }
+.top .bredde { max-width: 1180px; min-height: 80px; }
+.top nav a, .sprogvalg summary { font-weight: 600; }
+.sprogvalg summary { background: #FFFFFF; border: 0; box-shadow: 0 0 0 1px rgba(20,24,27,.08), 0 2px 8px rgba(20,24,27,.10); }
+.sprogvalg ul { border: 0; border-radius: 20px; box-shadow: 0 0 0 .5px rgba(20,24,27,.08), 0 16px 34px rgba(20,24,27,.2); }
+
+.side { padding-top: 44px; padding-bottom: 88px; }
+.side h1 { font-size: clamp(40px, 8.4vw, 68px); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 18px; }
+.side .meta { font-size: 20px; line-height: 1.45; color: #14181B; font-weight: 600; margin-bottom: 36px; }
+.side h2 { font-size: clamp(26px, 4.4vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin: 56px 0 12px; }
+.side h3 { font-size: 20px; font-weight: 700; margin: 30px 0 6px; }
+.side p, .side li { color: #2F2C29; }
+.side .meta, .side strong { color: #14181B; }
+.boks { background: #FFFFFF; border-radius: 26px; padding: 24px 26px; box-shadow: 0 0 0 .5px rgba(20,24,27,.08), 0 16px 34px rgba(60,46,30,.12); }
+.side table { background: #FFFFFF; border-radius: 16px; font-size: 16px; }
+.side blockquote { border-radius: 16px; border-left: 0; padding: 18px 22px; }
+.bund { border-top-color: #E8E2D8; }
+.bund .bredde { max-width: 1180px; }
+
+/* Danske sider: den faste topbjælke fra bred.css, og sprogvælgeren i bunden */
+.medbar { padding-top: 84px; }
+.medbar .sprogvalg ul { top: auto; bottom: calc(100% + 6px); right: auto; left: 0; }
+.bu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border-radius: 12px; }
+.bu summary::-webkit-details-marker { display: none; }
+.bu i { width: 22px; height: 2.5px; border-radius: 2px; transition: transform .2s, opacity .2s; }
+.bu[open] i:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.bu[open] i:nth-child(2) { opacity: 0; }
+.bu[open] i:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.bu div { position: absolute; z-index: 3; background: #FDFCF9; color: #14181B; border-radius: 20px; padding: 8px 20px; box-shadow: 0 22px 50px rgba(30,40,50,.25); text-align: left; }
+.bu div a { display: block; padding: 13px 0; font-size: 19px; font-weight: 600; border-top: 1px solid #ECE9E4; }
+.bu div a:first-child { border: 0; }
+.bu div a[aria-current] { color: #00714F; }
+
+:lang(ja) body, body:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', Meiryo, sans-serif; }
+@media (max-width: 820px) { .medbar { padding-top: 72px; } .medbar .sprogvalg ul { left: auto; right: 0; } .side { padding-top: 32px; } .bund .hoejre { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bu i { transition: none; } }
+@media (max-width: 420px) { .side table { font-size: 14px; } .side th, .side td { padding: 9px 7px; overflow-wrap: anywhere; hyphens: auto; } }

@@ -35,10 +35,11 @@ const x0=v.offsetLeft+fra.offsetLeft+27-(ug.offsetLeft+r.offsetLeft+sm.parentNod
 im.style.opacity=t>=a+1.45?1:0;im.style.transform=f<1?`translate(${x0*(1-f)}px,${y0*(1-f)}px) scale(${1+1.25*(1-f)})`:'';em.style.transform=`translateX(${-31*(1-blød(P(t,a+1.45,.4)))}px)`}),6.3,.55)}
 // fluebenet: Peter klarer opgaven, og det ses hos Anne
 {const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(221,241,211,${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
-// sedlen: billedet tages, ordene findes, og de bliver til en aftale og to opgaver
-{const k=$('#brev'),b=k.parentNode,em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);
-kør('brev',b,t=>{const s=blød(P(t,.7,.6));kam.style.opacity=P(t,.7,.3)*(1-P(t,1.9,.3));kam.style.transform=`scale(${1.12-.12*s})`;bl.style.opacity=.9*P(t,1.5,.06)*(1-P(t,1.58,.35));em.forEach((e,n)=>e.style.setProperty('--m1',blød(P(t,2.2+n*.55,.45))));
-k.style.opacity=1-.4*blød(P(t,4.2,.5));k.style.scale=1-.05*blød(P(t,4.2,.5));fu.forEach((e,n)=>{const f=blød(P(t,4.3+n*.4,.75)),y1=342+n*74,y0=em[n].offsetTop+16-14;e.style.top=y1+'px';e.style.opacity=P(t,4.3+n*.4,.2);e.style.transform=f<1?`translateY(${(y0-y1)*(1-f)}px) scale(${.7+.3*f})`:''})},6.1,.6)}
+// sedlen: fotoet af køleskabet, tæt på sedlen, billedet tages, ordene findes, og de bliver til to aftaler og en opgave
+{const k=$('#brev'),b=k.parentNode,[tx,ty,cx,cy,Z]=k.dataset.m.split(',').map(Number),vid=$('.vid',k),naer=$('.naer',k),em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);vid.style.transformOrigin=tx+'px '+ty+'px';naer.style.transformOrigin=cx+'px '+cy+'px';
+kør('brev',b,t=>{const p=blød(P(t,1,1.2))*(1-blød(P(t,5.5,.9))),s=Z**p;vid.style.transform=`translate(${(cx-tx)*p}px,${(cy-ty)*p}px) scale(${s})`;naer.style.transform=`translate(${(tx-cx)*(1-p)}px,${(ty-cy)*(1-p)}px) scale(${s/Z})`;naer.style.opacity=t<5.3?P(p,.62,.3):1-P(t,5.3,.25);
+const r=blød(P(t,2.3,.45));kam.style.opacity=P(t,2.3,.3)*(1-P(t,3.4,.3));kam.style.transform=`scale(${1.08-.08*r})`;bl.style.opacity=.9*P(t,3.05,.06)*(1-P(t,3.13,.35));em.forEach((e,n)=>e.style.setProperty('--m1',blød(P(t,3.6+n*.5,.45))));
+fu.forEach((e,n)=>{const f=blød(P(t,5.6+n*.35,.75)),y1=330+n*74;e.style.top=y1+'px';e.style.opacity=P(t,5.6+n*.35,.2);e.style.transform=f<1?`translateY(${(ty-31-y1)*(1-f)}px) scale(${.3+.7*f})`:''})},7.3,.6)}
 // gymnastiktøj: den faste opgave, og beskeden aftenen før hos den, der har den
 {const s=$('#gym'),k=$('.fk2',s),l=$$('.li3',k),la=$('.laas',s),m=$('.besk',s),h=$('.hvis',s);kør('gym',s,t=>{l.forEach((e,n)=>e.style.opacity=P(t,.8+n*.8,.35));const u=blød(P(t,4,.45));k.style.opacity=1-u;la.style.opacity=blød(P(t,4.2,.6));h.style.opacity=P(t,4.6,.3);
 const f=P(t,5.4,.6);m.style.opacity=P(t,5.4,.2);m.style.transform=f<1?`translateY(${-40*(1-spring(f))}px) scale(${.92+.08*spring(f)})`:''},6.2,.6)}

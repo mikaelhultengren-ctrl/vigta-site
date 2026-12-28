@@ -7,6 +7,11 @@
 .tb .bu summary{margin:0 -4px 0 0}.tb .bu i{background:#14181B}.tb .bu div{left:0;right:0;top:72px}
 .tb a:focus-visible,.tb summary:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
 .fv .sec.top{padding-top:72px!important}[id=paa-arbejde]{scroll-margin-top:-30px}
+/* Fotoet, der bliver til aftaler og opgaver */
+.fotoet{position:absolute;left:0;top:0;width:356px;height:445px;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 18px 34px rgba(40,34,28,.24)}.fotoet>*,.naer>*{position:absolute}.fotoet .vid,.fotoet .naer{left:0;top:0;width:356px;height:445px;display:block}.naer{overflow:hidden;isolation:isolate}
+.papir{isolation:isolate;left:27px;top:21px;width:303px;height:432px;box-sizing:border-box;padding:26px 24px}.fv .papir p{font:400 16px/24px Georgia,"Times New Roman",serif;color:#2A2723;margin:0 0 12px;text-align:left}.fv .papir p:first-child{font-weight:700;font-size:18px}
+.papir em{position:relative;font-style:normal;white-space:nowrap}.papir em::before,.mk::before{content:"";position:absolute;z-index:-1;inset:0 -3px;border-radius:5px;background:#A9E0CB;transform:scaleX(var(--m1,0));transform-origin:0 50%}.mk{height:24px;mix-blend-mode:multiply}.mk::before{z-index:0}
+.fotoet .kam{inset:18px}.fotoet .kam i{border-color:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.35))}.fotoet .blitz{border-radius:0}.fotoet~.fund{left:16px;right:16px}
 /* Kortene foran telefonerne: samlet 12 % mindre, så telefonen ses (Mikael 28.12.2026) */
 .mn{position:absolute;inset:0;transform:scale(.88);transform-origin:50% 45%}.mn.mt{transform:scale(.92);transform-origin:44% 36%}
 @media (max-width:759px){#topkort{zoom:.9}.fv .sec.top .in h1{margin-bottom:18px}.fv .sec.top .in .pr{margin-top:24px}}
