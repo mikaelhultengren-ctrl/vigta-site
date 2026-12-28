@@ -50,4 +50,5 @@ body { background: linear-gradient(#F4DFC4, #FBF8F4 460px) no-repeat #FBF8F4; fo
 :lang(ja) body, body:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', Meiryo, sans-serif; }
 @media (max-width: 820px) { .medbar { padding-top: 72px; } .medbar .sprogvalg ul { left: auto; right: 0; } .side { padding-top: 32px; } .bund .hoejre { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .bu i { transition: none; } }
-@media (max-width: 420px) { .side table { font-size: 14px; } .side th, .side td { padding: 9px 7px; overflow-wrap: anywhere; hyphens: auto; } }
+@media (max-width: 420px) { .side table { font-size: 14px; } .side th, .side td { padding: 9px 7px; } }
+.side p, .side li { overflow-wrap: anywhere; }
