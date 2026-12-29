@@ -24,8 +24,8 @@ const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const io=new
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],prøv=window.prøv={};
 const kør=(navn,e,male,slut,del)=>{prøv[navn]=male;scene(e,male,slut,del)};
 const klaret=(r,f)=>{$('i svg',r).style.opacity=f;$('span',r).style.opacity=1-.5*f};
-// toppen: de fire ord lander efter hinanden
-{const k=$('#fire'),r=[...k.children];kør('top',k,t=>r.forEach((e,n)=>{const v=P(t,.3+n*.16,.6);e.style.opacity=P(t,.3+n*.16,.15);e.style.transform=v<1?`translateY(${-26*(1-spring(v))}px) scale(${.9+.1*spring(v)})`:''}),1.6,.3)}
+// toppen: listen står stille. De andre opgaver træder roligt i baggrunden, og den første står tilbage
+{const k=$('#ro'),r=[...k.children];kør('top',k,t=>{const v=blød(P(t,1.4,1.6));r.forEach((e,n)=>e.style.opacity=n?1-.62*v:1)},3,.3)}
 // den rodede liste: flag og noter forsvinder, og opgaverne finder deres plads
 {const k=$('#rod'),r=$$('.rk5',k);kør('rod',k,t=>{const v=P(t,1.7,.5),o=blød(P(t,2.3,1.1)),n=P(t,3.1,.5);r.forEach((e,i)=>{const til=+e.dataset.til;e.style.transform=`translateY(${(i+(til-i)*o)*62}px)`;e.style.zIndex=til<i?2:1;const m=$('small',e);m.style.opacity=1-v;m.style.height=18*(1-blød(v))+'px';const s=$$('svg',e);s[0].style.opacity=1-v;s[1].style.opacity=n;s[1].style.transform=`scale(${.6+.4*blød(n)})`})},3.8,.55)}
 // ét tryk: knappen trykkes, de fire valg kommer frem, og Hurtigt vælges

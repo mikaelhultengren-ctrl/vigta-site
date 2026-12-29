@@ -40,3 +40,7 @@
 @media (min-width:1050px){.fv .sec.top.nytop .in h1{font-size:min(6.2vw,108px);line-height:1.02}}
 .fv .sec.top.nytop .in .paa{white-space:nowrap}
 @media (min-width:760px) and (max-width:959px){.tb .fan{gap:0!important;margin-left:10px!important}.tb .fan a{padding-left:9px!important;padding-right:9px!important;font-size:15px!important}}
+
+/* Toppen: overskriften står længere nede, og på tablet og computer midt for billedet (Mikael 29.12.2026) */
+@media (max-width:759px){.fv .sec.top.nytop{padding-top:120px!important}.fv .sec.top.selvtop .hf{margin-top:34px}.fv .top.nytop .film18{zoom:.86;margin-top:-20px}}
+@media (min-width:760px){.fv .sec.top.nytop .in{grid-template-rows:auto auto auto;align-content:center;padding-top:0}.fv .sec.top.nytop .in h1{align-self:start}}
