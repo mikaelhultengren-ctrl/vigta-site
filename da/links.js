@@ -2,6 +2,7 @@
 // og så skjules menupunktet eller linket. Butiksknapperne står altid.
 (() => {
 const LINKS={
+prioritering:'/da/prioritering/',
 tilDigSelv:'/da/til-dig-selv/',
 derhjemme:'/da/derhjemme/',
 paaArbejde:'/da/#paa-arbejde',
