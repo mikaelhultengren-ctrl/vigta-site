@@ -55,7 +55,7 @@ function tegn(t){
  // slutbilledet staar alene, midt i den del af toppen hvor telefonerne var
  {const p=ud(P(t,18.9,.5)),v=io(P(t,21.6,.4));pos($('ds'),DX,DY-125+14*(1-p),1,p*(1-v))}
 }
-const maal=()=>{const w=vaert.clientWidth,m=w<=820,b=vaert.clientHeight,z=m?Math.min(.9,(w-12)/696):Math.min(1.12,Math.max(.62,Math.min((w*.5)/700,b/737)));DX=m?-16:20;DY=m?500:(88+(b-88)/2)/z;SC.style.right=m?'auto':'24px';SC.style.left=m?`${(w-696*z)/2+34*z}px`:'auto';SC.style.transformOrigin=m?'0 0':'100% 0';SC.style.top=m?'336px':'0';SC.style.transform=`scale(${z})`;$('klip').className=!m&&863*z>b+4?'ud':''/* går telefonerne ud over kanten, toner de ud, så de ikke er skåret af mod næste afsnit */};
+const maal=()=>{const w=vaert.clientWidth,m=w<=820,b=vaert.clientHeight,z=m?Math.min(.9,(w-12)/696):Math.min(1.12,Math.max(.62,Math.min((w*.5)/700,b/737)));DX=m?-16:20;DY=m?500:(88+(b-88)/2)/z;SC.style.right=m?'auto':'24px';SC.style.left=m?`${(w-696*z)/2+34*z}px`:'auto';SC.style.transformOrigin=m?'0 0':'100% 0';SC.style.top=m?innerWidth<760?'270px':'336px':'0';SC.style.transform=`scale(${z})`;$('klip').className=!m&&863*z>b+4?'ud':''/* går telefonerne ud over kanten, toner de ud, så de ikke er skåret af mod næste afsnit */};
 addEventListener('resize',()=>{maal();tegn(t)});maal();tegn(0);
 const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0,s0=0,k=0,ses=0;
 const slut=()=>$('ig').classList.add('on'),trin=n=>{k=0;if(!ses)return;t=Math.min(LAENGDE,t+Math.min(.05,(n-s0)/1000));s0=n;if(!window.film.stop)tegn(t);t<LAENGDE?k=requestAnimationFrame(trin):slut()},start=()=>{if(!k&&ses&&t<LAENGDE){s0=performance.now();k=requestAnimationFrame(trin)}};

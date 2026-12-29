@@ -25,5 +25,11 @@ document.querySelectorAll('a[data-link]').forEach(a=>{const k=a.dataset.link,u=L
 // topbjælken får sin lyse flade, når man er rullet ned, og menuen lukker, når man har valgt
 const tb=document.querySelector('.tb'),me=tb&&tb.querySelectorAll('details');
 if(tb){const r=()=>tb.classList.toggle('rullet',scrollY>12);addEventListener('scroll',r,{passive:true});r();
-addEventListener('click',e=>{me.forEach(m=>{if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false})})}
+addEventListener('click',e=>{me.forEach(m=>{if(m.open&&(!m.contains(e.target)||e.target.closest('a')))(m===bu&&!e.target.closest('a')?rul(false):m.open=false)})});
+// telefonens menu rulles ned og op igen
+const bu=tb.querySelector('.bu'),rude=bu&&bu.querySelector('div'),stille=matchMedia('(prefers-reduced-motion:reduce)').matches;let an=null;
+const rul=ned=>{if(stille||!rude.animate){bu.open=ned;return}const fra=an?rude.offsetHeight:ned?22:0;if(an)an.cancel();bu.open=true;bu.classList.toggle('lukker',!ned);const h=rude.offsetHeight;
+rude.style.overflow='hidden';an=rude.animate([{height:(ned?fra:fra||h)+'px',opacity:ned&&fra<30?0:1},{opacity:1,offset:ned?.25:.75},{height:(ned?h:22)+'px',opacity:ned?1:0}],{duration:ned?340:220,easing:ned?'cubic-bezier(.22,.8,.3,1)':'ease-in'});
+an.onfinish=()=>{an=null;rude.style.overflow='';if(!ned){bu.open=false;bu.classList.remove('lukker')}}};
+if(bu)bu.querySelector('summary').addEventListener('click',e=>{e.preventDefault();rul(!bu.open||bu.classList.contains('lukker'))})}
 })();
