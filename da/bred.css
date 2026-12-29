@@ -38,3 +38,5 @@
 .fv .sec.top.nytop .in .ru{font-weight:500;color:#4A443D}
 @media (max-width:759px){.fv .sec.top.nytop{padding-top:92px!important}.fv .sec.top.nytop .in h1{font-size:11.4cqw;line-height:1.05;letter-spacing:-.028em;margin-bottom:14px}.fv .sec.top.nytop .in .ru{font-size:4.35cqw}.fv .sec.top.nytop .in .pr{margin-top:20px}.fv .top.nytop .film18{zoom:.93;margin-top:-16px;margin-left:auto;margin-right:auto}}
 @media (min-width:1050px){.fv .sec.top.nytop .in h1{font-size:min(6.2vw,108px);line-height:1.02}}
+.fv .sec.top.nytop .in .paa{white-space:nowrap}
+@media (min-width:760px) and (max-width:959px){.tb .fan{gap:0!important;margin-left:10px!important}.tb .fan a{padding-left:9px!important;padding-right:9px!important;font-size:15px!important}}
