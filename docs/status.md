@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 29.12.2026 · Ny side `/da/pris/` og menupunktet Pris, og punkt 8 i vilkårene på ti sprog følger appen (version 1.1), udgivet efter Mikaels ja (PR 23, `da08c37`). Oversættelserne er ikke læst af en indfødt. På arbejde og Flyt til Vigta er ikke udgivet.
 - 29.12.2026 · Nye sider `/da/kalender/`, `/da/sig-det-hoejt/` og `/da/dine-data/`, menuen "Funktioner" på de danske sider og mindre, centrerede telefoner på forsiden på mobil, udgivet efter Mikaels ja kl. 13.26 (PR 22, `a969eb8`). Pris, På arbejde og Flyt til Vigta ligger på grenen `mikael-undersider` og er ikke udgivet.
 - 29.12.2026 · Browserfanens ikon er det godkendte Vigta-ikon i lys og mørk på 76 sider, og `apple-touch-icon.png` er skiftet, udgivet efter Mikaels ja kl. 12.07 (PR 21, `7f1dd99`).
 - 29.12.2026 · Overskriften længere nede på de fire danske sider og en rolig hvid liste øverst på `/da/prioritering/` i stedet for fire farvede felter, udgivet efter Mikaels ja kl. 03.50 (PR 20, `2ba2c44`).
