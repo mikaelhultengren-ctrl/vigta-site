@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 29.12.2026 · Andet afsnit begynder med himmelblå på de ni danske sider, og det tredje er sand (på Prioritering er det tredje stadig grønt), udgivet efter Mikaels ja (PR 25, `851cf6e`).
 - 29.12.2026 · Ny side `/da/flyt-til-vigta/` og menupunktet, og telefonen i "Vurdér og prioritér sammen på arbejde" er lige så lille som de andre på mobil, udgivet efter Mikaels ja (PR 24, `859c397`). På arbejde er ikke udgivet.
 - 29.12.2026 · Ny side `/da/pris/` og menupunktet Pris, og punkt 8 i vilkårene på ti sprog følger appen (version 1.1), udgivet efter Mikaels ja (PR 23, `da08c37`). Oversættelserne er ikke læst af en indfødt. På arbejde og Flyt til Vigta er ikke udgivet.
 - 29.12.2026 · Nye sider `/da/kalender/`, `/da/sig-det-hoejt/` og `/da/dine-data/`, menuen "Funktioner" på de danske sider og mindre, centrerede telefoner på forsiden på mobil, udgivet efter Mikaels ja kl. 13.26 (PR 22, `a969eb8`). Pris, På arbejde og Flyt til Vigta ligger på grenen `mikael-undersider` og er ikke udgivet.
