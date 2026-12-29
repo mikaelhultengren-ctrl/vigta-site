@@ -75,7 +75,7 @@ kr.forEach((e,k)=>{e.style.top=RY(k)+'px';e.querySelector('em').textContent=VORD
 const skm=E('.as'),raek=E('.as .ud');
 const enes=T=>{const u=T-1.6,t=u<2.6?u:Math.max(2.6,u-.9),pop1=blød(P(t,0,.7)),aab=blød(P(t,1.5,.6)),tilL=blød(P(t,10.1,.8)),lis=blød(P(t,9.9,.45));
 raek.style.opacity=t>0?0:1;skm.style.opacity=1-.72*blød(P(t,.1,.6));kt.style.opacity=t>0?1:0;
-const lil=innerWidth<760,ry=raek.offsetTop+raek.offsetHeight/2+6,h=76+320*aab,fra=(lil?(ry*.559+22)/.68:252+(ry-252)/.88)-104,s0=lil?.449:.62;// tallene for den lille telefon følger bred.css
+const lil=innerWidth<760,ry=raek.offsetTop+raek.offsetHeight/2+6,h=76+320*aab,fra=(lil?(ry*1.1-45)/.95:252+(ry-252)/.88)-104,s0=lil?.632:.62;// tallene for telefonen på mobil følger bred.css
 kt.style.height=h+'px';kt.style.transform=`translateY(${(fra+(150-fra)*pop1)*(1-aab)}px) scale(${s0+(1-s0)*pop1+.04*Math.sin(Math.PI*pop1)})`;
 kri.style.opacity=P(t,1.9,.4)*(1-P(t,9.6,.3));
 let svaret=0;kr.forEach((e,k)=>{const f=blød(P(t,2.9+k*.38,.6)),v=blød(P(t,5.5+k*.5,.7)),a=e.children[1],g=1-f;if(v>.6)svaret++;
