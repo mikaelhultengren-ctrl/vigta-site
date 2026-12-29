@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 29.12.2026 · Ny side `/da/prioritering/`, menupunktet på de danske sider og samme større hvide knap på "Til dig selv" og "Derhjemme", udgivet efter Mikaels ja kl. 01.18 (PR 19, `deb229e`).
 - 29.12.2026 · Ny top på forsiden, udgivet efter Mikaels ja kl. 01.01: mindre overskrift, lettere undertekst, større hvid knap, "Til iPhone, Android og web" (PR 18, `6b80de1`).
 - 28.12.2026 · Ny hjælpetekst efter appens ord, udgivet efter Mikaels ja kl. 23.53: dansk (PR 16) og ni sprog (PR 17, `c93aa23`). Oversættelserne er ikke læst af en indfødt.
 - 28.12.2026 · Udgivet efter Mikaels ja kl. 22.22: logoet uden buer og hvid "Prøv gratis" i topbjælken, ny side `/da/derhjemme/`, fotos af bord og køleskab, mærket uden firkant i beskederne, og hjælp, privatliv, vilkår, slet konto, web og 404 i nyt udseende på ti sprog (PR 15, `d639b5e`, `tekst.css`). Juridiske tekster er uændrede.
