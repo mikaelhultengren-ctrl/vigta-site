@@ -11,6 +11,8 @@ html:root {
   color-scheme: light; background: #FBF8F4;
 }
 body { background: linear-gradient(#F4DFC4, #FBF8F4 460px) no-repeat #FBF8F4; font-family: Figtree, system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
+/* De danske sider har den nye sandfarve (Mikael 29.12.2026) */
+html[lang=da] body { background: linear-gradient(#F4EBDD, #FBF8F4 460px) no-repeat #FBF8F4; }
 .maerke img.logo { display: block; }
 .navn-moerk { display: none; }
 
