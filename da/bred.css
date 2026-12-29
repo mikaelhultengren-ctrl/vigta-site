@@ -54,12 +54,13 @@
 /* Det, der ikke er plads til i bjælken på tablet, står i listen under Funktioner */
 .tb .ek1,.tb .ek2{display:none!important}@media (min-width:760px) and (max-width:1199px){.tb .fan .fu .ek1{display:block!important}}@media (min-width:760px) and (max-width:959px){.tb .fan .fu .ek2{display:block!important}}
 @media (min-width:760px) and (max-width:819px){.tb{padding-left:20px}.tb .navn{margin-right:8px}.tb .navn img{width:120px}.tb .fan{margin-left:4px!important}.tb .fan>a{padding-left:7px!important;padding-right:7px!important}}
-/* På telefonen er skærmene i "Sig det højt" og "Haster det, eller kan det vente?" lige så små og centrerede som i toppen: 144 x 313 (Mikael 29.12.2026) */
+/* På telefonen er skærmene i "Sig det højt", "Haster det, eller kan det vente?" og "Vurdér og prioritér sammen på arbejde" lige så små og centrerede som i toppen: 144 x 313 (Mikael 29.12.2026) */
 .bw{position:absolute;inset:0;pointer-events:none}.fv .fri.tale .tav{display:none}
 @media (max-width:759px){
 .fv .fri.tale{height:313px;margin-left:calc(50% - 180px);margin-right:0}.fv .fri.tale>img{position:absolute;top:0;left:50%;width:216.900px;max-width:none;margin-left:-85.600px;clip-path:inset(0 26% 0 0)}
 .fv .fri.tale .bw{width:360px;left:50%;right:auto;bottom:auto;height:260px;margin-left:-117px;top:0;transform:scale(.8);transform-origin:0 0}.fv .fri.tale .tav{display:block;position:absolute;left:304px;top:186px;width:50px;height:50px;box-sizing:border-box;border:2.500px solid #fff;border-radius:50%;box-shadow:0 4px 12px rgba(20,24,27,.25)}
 .fv .fri.tale .mn.mt{width:360px;left:50%;right:auto;margin-left:-121px;top:3px;transform:scale(.85);transform-origin:0 0}
-.fv .pri .buer,.fv .enigs .buer{margin-left:calc(50% - 178px);margin-right:0}.fv .pri .buer{height:313px}.fv .pri .buer .tlf{zoom:.559;left:190.500px}.fv .pri .buer .mn{transform:translateY(-22px) scale(.68);transform-origin:50% 0}
-.fv .pri .buer .di{font-size:17px}.fv .pri .buer .or{font-size:17.500px}.fv .pri .buer .lr{font-size:20px}}
+#paa-arbejde{scroll-margin-top:28px}
+.fv .pri .buer,.fv .enigs .buer{margin-left:calc(50% - 178px);margin-right:0}.fv .pri .buer,.fv .enigs .buer{height:313px}.fv .pri .buer .tlf,.fv .enigs .buer .tlf{zoom:.559;left:190.500px}.fv .pri .buer .mn,.fv .enigs .buer .mn{transform:translateY(-22px) scale(.68);transform-origin:50% 0}
+.fv .pri .buer .di{font-size:17px}.fv .pri .buer .or{font-size:17.500px}.fv .pri .buer .lr,.fv .enigs .buer .lr,.fv .enigs .buer .sta{font-size:20px}.fv .enigs .buer .kr3 span,.fv .enigs .buer .kr3 em{font-size:18px}}
 @media (max-width:345px){.fv .fri.tale .tav{left:278px}}
