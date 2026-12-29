@@ -50,7 +50,7 @@ const bobl=document.querySelector('.bobl'),ud3=[...document.querySelectorAll('.u
 const hele=bog.map(x=>x.textContent).join(''),dele=[0,hele.indexOf('og køb'),hele.indexOf('og sæt')],del3=bog.map((x,i)=>i>=dele[2]?2:i>=dele[1]?1:0),LINJE=[29,41,62],B0=tid+.7,BK=k=>B0+k*.6;
 const skriv=t=>{const v=P(t,.35,.55),væk=P(t,BK(2)+.15,.3);bobl.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';bobl.style.opacity=P(t,.35,.12)*(1-væk);const ned=9*blød(P(t,BK(1)-.05,.4));bobl.style.height=46.7+ned+'cqw';ord.style.transform=ned?`translateY(${ned}cqw)`:'';bog.forEach((s,i)=>s.style.opacity=t>=naar[i]?1-P(t,BK(del3[i]),.16):0);
 ud3.forEach((e,k)=>{const f=blød(P(t,BK(k)+.1,.6)),y=24+k*18.2;e.style.top=y+'cqw';e.style.opacity=P(t,BK(k)+.1,.18);e.style.transform=f<1?`translateY(${(LINJE[k]-y)*(1-f)}cqw) scale(${.82+.18*f})`:''})};
-scene(bobl.parentNode,skriv,BK(2)+.9,.6);
+scene(bobl.closest('.tale'),skriv,BK(2)+.9,.6);
 
 // "Samarbejde": kortet Hjemme kommer frem, opgaven får en ansvarlig og trækkes over i kalenderen
 const tt=document.querySelector('.sam .tt'),kort=tt.querySelector('.l0'),til=kort.querySelector('.til'),F=q=>til.querySelector(q),flade=F('.tfl'),lille=F(':scope>div>small'),ans=lille.firstChild,tidE=lille.lastChild,pop=F('.tildel'),valgt=pop.querySelector('.pe0'),andre=[...kort.children].filter(e=>e!==til),bag=tt.querySelector('.bagt'),gl=bag.querySelector('.r0'),kal=tt.querySelector('.kald'),sk2=tt.querySelector('.sk2'),nyE=kal.querySelector('.ny'),loft=document.createElement('div');

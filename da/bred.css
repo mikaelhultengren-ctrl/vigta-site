@@ -44,3 +44,22 @@
 /* Toppen: overskriften står længere nede, og på tablet og computer midt for billedet (Mikael 29.12.2026) */
 @media (max-width:759px){.fv .sec.top.nytop{padding-top:120px!important}.fv .sec.top.selvtop .hf{margin-top:34px}.fv .top.nytop .film18{zoom:.86;margin-top:-20px}}
 @media (min-width:760px){.fv .sec.top.nytop .in{grid-template-rows:auto auto auto;align-content:center;padding-top:0}.fv .sec.top.nytop .in h1{align-self:start}}
+
+/* Menuen med Funktioner: en lille liste på computer og tablet, en overskrift i menuen på telefonen */
+.tb .fu{position:relative}.tb .fu summary{list-style:none;cursor:pointer;padding:9px 30px 9px 15px;border-radius:20px;position:relative;white-space:nowrap}.tb .fu summary::-webkit-details-marker{display:none}.tb .fu summary::after{content:"";position:absolute;right:15px;top:16px;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.tb .fu summary:hover{background:rgba(20,24,27,.06)}.tb .fu.nu summary{background:rgba(20,24,27,.09)}
+.tb .fu div{position:absolute;left:0;top:52px;min-width:210px;padding:8px;border-radius:22px;background:#FDFCF9;box-shadow:0 22px 50px rgba(30,40,50,.25)}.tb .fan .fu div a{display:block;padding:11px 14px;font-size:17px}
+.tb .bu p{margin:0;padding:10px 0 2px;font:600 15px/20px Figtree,system-ui,sans-serif;color:#6B675F}.tb .bu hr{height:1px;margin:6px 0;border:0;background:#DAD6CF}.tb .bu div a{padding:9px 0;font-size:18px;border:0}.tb .bu div{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;box-sizing:border-box}
+@media (min-width:760px) and (max-width:1199px){.tb .fan>[data-link=flyt]{display:none!important}}
+@media (min-width:760px) and (max-width:959px){.tb .fan>[data-link=hjaelp]{display:none!important}.tb .fu summary{padding:9px 22px 9px 9px;font-size:15px}.tb .fu summary::after{right:9px}}
+/* Det, der ikke er plads til i bjælken på tablet, står i listen under Funktioner */
+.tb .ek1,.tb .ek2{display:none!important}@media (min-width:760px) and (max-width:1199px){.tb .fan .fu .ek1{display:block!important}}@media (min-width:760px) and (max-width:959px){.tb .fan .fu .ek2{display:block!important}}
+@media (min-width:760px) and (max-width:819px){.tb{padding-left:20px}.tb .navn{margin-right:8px}.tb .navn img{width:120px}.tb .fan{margin-left:4px!important}.tb .fan>a{padding-left:7px!important;padding-right:7px!important}}
+/* På telefonen er skærmene i "Sig det højt" og "Haster det, eller kan det vente?" lige så små og centrerede som i toppen: 144 x 313 (Mikael 29.12.2026) */
+.bw{position:absolute;inset:0;pointer-events:none}.fv .fri.tale .tav{display:none}
+@media (max-width:759px){
+.fv .fri.tale{height:313px;margin-left:calc(50% - 180px);margin-right:0}.fv .fri.tale>img{position:absolute;top:0;left:50%;width:216.900px;max-width:none;margin-left:-85.600px;clip-path:inset(0 26% 0 0)}
+.fv .fri.tale .bw{width:360px;left:50%;right:auto;bottom:auto;height:260px;margin-left:-117px;top:0;transform:scale(.8);transform-origin:0 0}.fv .fri.tale .tav{display:block;position:absolute;left:304px;top:186px;width:50px;height:50px;box-sizing:border-box;border:2.500px solid #fff;border-radius:50%;box-shadow:0 4px 12px rgba(20,24,27,.25)}
+.fv .fri.tale .mn.mt{width:360px;left:50%;right:auto;margin-left:-121px;top:3px;transform:scale(.85);transform-origin:0 0}
+.fv .pri .buer,.fv .enigs .buer{margin-left:calc(50% - 178px);margin-right:0}.fv .pri .buer{height:313px}.fv .pri .buer .tlf{zoom:.559;left:190.500px}.fv .pri .buer .mn{transform:translateY(-22px) scale(.68);transform-origin:50% 0}
+.fv .pri .buer .di{font-size:17px}.fv .pri .buer .or{font-size:17.500px}.fv .pri .buer .lr{font-size:20px}}
+@media (max-width:345px){.fv .fri.tale .tav{left:278px}}
