@@ -61,7 +61,7 @@
    Bjælkens egen sløring ligger i ::before, ellers kan menuen ikke sløre siden bag sig */
 .tb.rullet,.tb:has(details[open]){background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .tb::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;opacity:0;transition:opacity .25s;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px rgba(20,24,27,.08),0 8px 26px rgba(40,34,28,.14);pointer-events:none}
-.tb.rullet::before,.tb:has(details[open])::before{opacity:1}
+.tb.rullet::before{opacity:1}
 .tb .bu div{left:auto;right:0;width:204px;padding:10px 20px 12px;border-radius:26px;text-align:right;background:rgba(253,252,249,.74);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px rgba(20,24,27,.1),0 18px 40px rgba(40,34,28,.2)}
 .tb .bu p{color:#55514A}.tb .bu hr{background:rgba(20,24,27,.16)}
 .tb .bu.lukker i:nth-child(n){transform:none;opacity:1}
@@ -91,3 +91,5 @@
 @media (prefers-reduced-motion:reduce){.tb summary::after{transition:none!important}}
 /* Der er ikke plads til alle grupper i bjælken på smalle tablets, så de har samme menu som telefonen */
 @media (min-width:760px) and (max-width:999px){.tb .fan{display:none}.tb .navn{margin-right:auto}.tb .bu{display:block}.tb .bu>div{top:82px}}
+/* Rullegardinerne åbner, når musen rører menupunktet (links.js). Feltet over listen holder den åben på vej ned. Bjælken kommer kun frem, når siden er rullet ned (Mikael 30.12.2026) */
+.tb .fu>div::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
