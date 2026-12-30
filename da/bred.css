@@ -153,3 +153,5 @@ body .fv .forrest .te h1{font-family:Nunito Sans,sans-serif;font-weight:800}body
 @media (max-width:759px){body .fv .forrest .te p{font-size:19px;line-height:27px}.fv .sec .tx>p{font-size:19.5px;line-height:1.42}.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-size:4.7cqw;white-space:normal;text-wrap:balance}body .forrest small{margin-top:18px}html[lang=en] body .fv .forrest .te h1{font-size:min(12.7vw,64px)}}
 @media (max-width:389px){body .fv .forrest .te p{font-size:17.5px;line-height:25px}}
 @media (min-width:760px) and (max-width:1049px){body .fv .forrest .te p{font-size:20px;line-height:28px;max-width:400px}}
+/* Linjen om kalenderadgang nederst på forsiden, af hensyn til Googles godkendelse (Mikael 30.12.2026) */
+.fv .sec .wrap>p.foot.kalinfo{max-width:36em;margin-left:auto;margin-right:auto;text-wrap:balance}.fv .sec .wrap>p.foot.kalinfo+.foot{margin-top:12px}
