@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',vendt:'#FADDC1',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',vendt:'#FAE1BB',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;

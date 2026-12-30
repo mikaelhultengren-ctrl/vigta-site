@@ -147,7 +147,7 @@
 .fv .enigs .nysaet{display:block;margin-top:12px;text-wrap:inherit}
 /* iPhone: Safari viser sidens grundfarve bag statuslinjen og sin bjælke forneden. Grundfarven er den samme som øverst i baggrunden, og nederst toner baggrunden over i den, så der ikke er en kant (30.12.2026) */
 @supports (-webkit-touch-callout:none){.lag::after{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(rgba(var(--kant,244,235,221),0),rgb(var(--kant,244,235,221)))}}
-/* Skriften er større, kraftigere og mørkere, og baggrunden i toppen er varmere (Mikael 30.12.2026, valg B) */
+/* Skriften er større, kraftigere og mørkere, og baggrunden i toppen er varmere (Mikael 30.12.2026; farven er honning) */
 body .fv .forrest .te h1{font-family:Nunito Sans,sans-serif;font-weight:800}body .fv .forrest .te p{font-weight:600;color:#2B2722}
 .fv .sec .tx>p,.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-weight:600;color:#2B2722}
 @media (max-width:759px){body .fv .forrest .te p{font-size:19px;line-height:27px}.fv .sec .tx>p{font-size:19.5px;line-height:1.42}.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-size:4.7cqw;white-space:normal;text-wrap:balance}body .forrest small{margin-top:18px}html[lang=en] body .fv .forrest .te h1{font-size:min(12.7vw,64px)}}
@@ -156,4 +156,4 @@ body .fv .forrest .te h1{font-family:Nunito Sans,sans-serif;font-weight:800}body
 /* Linjen om kalenderadgang nederst på forsiden, af hensyn til Googles godkendelse (Mikael 30.12.2026) */
 .fv .sec .wrap>p.foot.kalinfo{max-width:36em;margin-left:auto;margin-right:auto;text-wrap:balance}.fv .sec .wrap>p.foot.kalinfo+.foot{margin-top:12px}
 /* Exekio med tagline nederst på siden (Mikael 30.12.2026). Taglinen er en del af logofilen og står midt under navnet */
-.exekio{display:flex;flex-direction:column;align-items:center;width:max-content;margin:22px auto 0}.exekio span{font:400 12.5px/17px Nunito Sans,sans-serif;color:#4F463D;margin-bottom:4px;letter-spacing:0}.exekio img{display:block;width:67px;height:auto}.bund .bredde>.exekio{margin:0 calc(100% - 100px) 10px 0}
+.exekio{display:flex;flex-direction:column;align-items:center;width:max-content;margin:22px auto 0}.exekio span{font:400 11px/15px Nunito Sans,sans-serif;color:#5C5548;margin-bottom:5px;letter-spacing:0}.exekio img{display:block;width:70px;height:auto}.bund .bredde>.exekio{margin:0 calc(100% - 100px) 10px 0}
