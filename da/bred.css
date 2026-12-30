@@ -88,6 +88,6 @@
 .tb .bu>div a,.tb .mg>summary{display:block;padding:12px 0;font-size:19px;line-height:24px;font-weight:600;border:0}
 .tb .bu .mg>summary{position:relative;list-style:none;cursor:pointer;width:auto;height:auto;margin:0;border-radius:0}.tb .mg>summary::after{right:4px;top:17px}
 .tb .bu .mg>p{margin:0;padding:0 0 10px;color:inherit;font:inherit}.tb .bu .mg>p a{padding:10px 0 10px 14px;font-size:17px;line-height:22px;font-weight:500}.tb .bu [aria-current]{color:#00714F;font-weight:700!important}
-@media (min-width:760px) and (max-width:899px){.tb .fan>a,.tb .fu>summary{padding-left:10px!important}.tb .fan>a{padding-right:10px!important}.tb .fu>summary{padding-right:26px}.tb .fu>summary::after{right:10px}}
 @media (prefers-reduced-motion:reduce){.tb summary::after{transition:none!important}}
-@media (min-width:760px) and (max-width:859px){.tb{padding-left:18px}.tb .navn{margin-right:2px}.tb .navn img{width:116px}.tb .fan{margin-left:4px!important}.tb .fan>a{padding-left:7px!important;padding-right:7px!important}.tb .fu>summary{padding-left:7px!important;padding-right:22px;font-size:15px}.tb .fu>summary::after{right:8px}.tb .gratis{padding:0 13px}}
+/* Der er ikke plads til alle grupper i bjælken på smalle tablets, så de har samme menu som telefonen */
+@media (min-width:760px) and (max-width:999px){.tb .fan{display:none}.tb .navn{margin-right:auto}.tb .bu{display:block}.tb .bu>div{top:82px}}
