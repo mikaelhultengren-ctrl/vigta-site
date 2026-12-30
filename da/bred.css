@@ -106,3 +106,6 @@
 /* "Prøv gratis" under teksten i toppen har samme flade, kant og skygge som "Log ind" i bjælken (Mikael 30.12.2026). Knappen i bjælken er uændret */
 .forrest .knf .kn,.fv .sec.top.nytop .pr .btn.proev{background:rgba(255,255,255,.34);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}
 .forrest .knf .kn:active{translate:0 1px;box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 1px 3px rgba(74,58,28,.14)}
+/* Teksten i knapperne står midt mellem over- og underkant, målt på de store bogstaver (Mikael 30.12.2026). Skriften sidder ellers 1 px for højt i sin linje i de størrelser, der er nævnt her */
+@media (min-width:821px){.forrest .knf .kn{padding-top:2px}}@media (min-width:1050px){.tb .gratis.gratis{line-height:44px}}
+.fv .sec.top.nytop .pr .btn.proev{padding-top:13px;padding-bottom:11px}.fv .sec.end .pr .btn{position:relative;padding-top:14px;padding-bottom:12px}
