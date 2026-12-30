@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 30.12.2026 kl. 18.06: honningfarvet top på de to forsider, "Tasks and calendar all-in-one." på engelsk og Exekio-logo med tagline nederst på de danske og engelske sider (PR 33, main `501393a`). Tilbage igen: revert; main før var `4f4e62b`.
 - 30.12.2026 kl. 17.08: varmere sand i toppen, ikoner på telefonen, kraftigere skrift og linjen om kalenderadgang er udgivet på dansk og engelsk (PR 32, main `4f4e62b`). Tilbage igen: revert; main før var `d6ac126`.
 - 2026-12-30 14.32: Hele siden er udgivet på engelsk (PR 31, main d6ac126) med 150 godkendte tekstrettelser. Samme udgivelse: iPhone har samme farve bag statuslinjen som øverst på siden (PR 30).
 - 2026-12-30 10.36: **Personnavnet er fjernet fra `/test/`** (PR 29, main `99d1963`, Mikaels ja kl. 10.35). Kontrolleret live. Tilbage igen: revert af fletningen; main før var `9b4851e`.
