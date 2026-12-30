@@ -9,6 +9,8 @@ paaArbejde:'/da/#paa-arbejde',
 kalender:'/da/kalender/',
 sigDet:'/da/sig-det-hoejt/',
 dineData:'/da/dine-data/',
+deling:'/da/deling/',
+vejledninger:'/da/vejledninger/',
 flyt:'/da/flyt-til-vigta/',
 pris:'/da/pris/',
 prioriterSammen:null,
@@ -25,6 +27,7 @@ document.querySelectorAll('a[data-link]').forEach(a=>{const k=a.dataset.link,u=L
 // topbjælken får sin lyse flade, når man er rullet ned, og menuen lukker, når man har valgt
 const tb=document.querySelector('.tb'),me=tb&&tb.querySelectorAll('details');
 if(tb){const r=()=>tb.classList.toggle('rullet',scrollY>12);addEventListener('scroll',r,{passive:true});r();
+tb.querySelectorAll('.bu .mg').forEach(m=>m.addEventListener('toggle',()=>{if(m.open)tb.querySelectorAll('.bu .mg[open]').forEach(x=>{if(x!==m)x.open=false})}));
 addEventListener('click',e=>{me.forEach(m=>{if(m.open&&(!m.contains(e.target)||e.target.closest('a')))(m===bu&&!e.target.closest('a')?rul(false):m.open=false)})});
 // telefonens menu rulles ned og op igen
 const bu=tb.querySelector('.bu'),rude=bu&&bu.querySelector('div'),stille=matchMedia('(prefers-reduced-motion:reduce)').matches;let an=null;

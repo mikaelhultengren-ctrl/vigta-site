@@ -45,15 +45,6 @@
 @media (max-width:759px){.fv .sec.top.nytop{padding-top:120px!important}.fv .sec.top.selvtop .hf{margin-top:34px}.fv .top.nytop .film18{zoom:.86;margin-top:-20px}}
 @media (min-width:760px){.fv .sec.top.nytop .in{grid-template-rows:auto auto auto;align-content:center;padding-top:0}.fv .sec.top.nytop .in h1{align-self:start}}
 
-/* Menuen med Funktioner: en lille liste på computer og tablet, en overskrift i menuen på telefonen */
-.tb .fu{position:relative}.tb .fu summary{list-style:none;cursor:pointer;padding:9px 30px 9px 15px;border-radius:20px;position:relative;white-space:nowrap}.tb .fu summary::-webkit-details-marker{display:none}.tb .fu summary::after{content:"";position:absolute;right:15px;top:16px;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.tb .fu summary:hover{background:rgba(20,24,27,.06)}.tb .fu.nu summary{background:rgba(20,24,27,.09)}
-.tb .fu div{position:absolute;left:0;top:52px;min-width:210px;padding:8px;border-radius:22px;background:#FDFCF9;box-shadow:0 22px 50px rgba(30,40,50,.25)}.tb .fan .fu div a{display:block;padding:11px 14px;font-size:17px}
-.tb .bu p{margin:0;padding:10px 0 2px;font:600 15px/20px Nunito Sans,system-ui,sans-serif;color:#6B675F}.tb .bu hr{height:1px;margin:6px 0;border:0;background:#DAD6CF}.tb .bu div a{padding:9px 0;font-size:18px;border:0}.tb .bu div{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;box-sizing:border-box}
-@media (min-width:760px) and (max-width:1199px){.tb .fan>[data-link=flyt]{display:none!important}}
-@media (min-width:760px) and (max-width:959px){.tb .fan>[data-link=hjaelp]{display:none!important}.tb .fu summary{padding:9px 22px 9px 9px;font-size:15px}.tb .fu summary::after{right:9px}}
-/* Det, der ikke er plads til i bjælken på tablet, står i listen under Funktioner */
-.tb .ek1,.tb .ek2{display:none!important}@media (min-width:760px) and (max-width:1199px){.tb .fan .fu .ek1{display:block!important}}@media (min-width:760px) and (max-width:959px){.tb .fan .fu .ek2{display:block!important}}
-@media (min-width:760px) and (max-width:819px){.tb{padding-left:20px}.tb .navn{margin-right:8px}.tb .navn img{width:120px}.tb .fan{margin-left:4px!important}.tb .fan>a{padding-left:7px!important;padding-right:7px!important}}
 /* På telefonen er skærmene i "Sig det højt", "Haster det, eller kan det vente?" og "Vurdér og prioritér sammen på arbejde" lige så små og centrerede som i toppen: 144 x 313 (Mikael 29.12.2026) */
 .bw{position:absolute;inset:0;pointer-events:none}.fv .fri.tale .tav{display:none}
 @media (max-width:759px){
@@ -84,3 +75,18 @@
 .tb::before,.tb .bu div,.tb .fu div{background:rgba(253,252,249,.74);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px rgba(20,24,27,.1),0 18px 40px rgba(40,34,28,.2)}
 /* Nunito Sans (Mikael 29.12.2026) er lidt bredere end den gamle skrift. Lidt tættere bogstaver holder linjerne, hvor de var */
 @media (max-width:759px){.fv .sec h2{letter-spacing:-.04em}.fv .sec p{letter-spacing:-.012em}}
+/* Menuen i grupper (Mikael 30.12.2026): sandfarvet og let gennemsigtig, tekst til venstre, tynde streger og grupper, der foldes ud */
+.tb .fu{position:relative}.tb summary::-webkit-details-marker{display:none}
+.tb .fu>summary{list-style:none;cursor:pointer;padding:9px 32px 9px 15px;border-radius:20px;position:relative;white-space:nowrap}.tb .fu>summary:hover{background:rgba(20,24,27,.06)}.tb .fu.nu>summary{background:rgba(20,24,27,.09)}
+.tb .fu>summary::after,.tb .mg>summary::after{content:"";position:absolute;right:16px;top:16px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.tb .fu[open]>summary::after,.tb .mg[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.tb .bu>div,.tb .fu>div{background:rgba(250,237,212,.78);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 0 0 .5px rgba(110,82,40,.3),0 1px 0 rgba(110,82,40,.22),0 14px 30px rgba(70,50,20,.18);border-radius:26px;text-align:left}
+.tb::before{background:rgba(253,247,235,.82)}
+.tb .fu>div{position:absolute;left:0;top:54px;min-width:236px;padding:6px 20px}.tb .fan .fu>div a{display:block;padding:13px 0;border-radius:0;font-size:17px;line-height:22px;background:none!important;white-space:nowrap}.tb .fan .fu>div a:hover{color:#00714F}
+.tb .fu>div a+a,.tb .bu>div>*+*{border-top:1px solid rgba(110,82,40,.24)!important}.tb .fan [aria-current]{color:#00714F}
+.tb .bu>div{left:auto;right:0;top:74px;width:248px;padding:4px 20px;box-sizing:border-box;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto}
+.tb .bu>div a,.tb .mg>summary{display:block;padding:12px 0;font-size:19px;line-height:24px;font-weight:600;border:0}
+.tb .bu .mg>summary{position:relative;list-style:none;cursor:pointer;width:auto;height:auto;margin:0;border-radius:0}.tb .mg>summary::after{right:4px;top:17px}
+.tb .bu .mg>p{margin:0;padding:0 0 10px;color:inherit;font:inherit}.tb .bu .mg>p a{padding:10px 0 10px 14px;font-size:17px;line-height:22px;font-weight:500}.tb .bu [aria-current]{color:#00714F;font-weight:700!important}
+@media (min-width:760px) and (max-width:899px){.tb .fan>a,.tb .fu>summary{padding-left:10px!important}.tb .fan>a{padding-right:10px!important}.tb .fu>summary{padding-right:26px}.tb .fu>summary::after{right:10px}}
+@media (prefers-reduced-motion:reduce){.tb summary::after{transition:none!important}}

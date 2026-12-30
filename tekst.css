@@ -54,3 +54,11 @@ html[lang=da] body { background: linear-gradient(#F4EBDD, #FBF8F4 460px) no-repe
 @media (prefers-reduced-motion: reduce) { .bu i { transition: none; } }
 @media (max-width: 420px) { .side table { font-size: 14px; } .side th, .side td { padding: 9px 7px; } }
 .side p, .side li { overflow-wrap: anywhere; }
+/* Vejledninger */
+.vejlside.side { max-width: 1080px; margin-left: auto; margin-right: auto; padding-left: 20px; padding-right: 20px; }
+.vejl { display: grid; gap: 40px; margin: 18px 0 48px; }
+.vejl section { scroll-margin-top: 100px; }
+.vejl video { display: block; width: 100%; max-width: 290px; height: auto; aspect-ratio: 9/16; object-fit: cover; margin: 0 auto 18px; border-radius: 28px; background: #E6E7E4; box-shadow: 0 0 0 .5px rgba(20,24,27,.1), 0 14px 30px rgba(60,46,30,.16); }
+.vejl h3 { margin: 0 0 2px; }
+.vejl .tid, .vejl .tip { color: var(--sekundaer); font-size: 16px; margin: 0 0 10px; }
+@media (min-width: 900px) { .vejl { grid-template-columns: 1fr 1fr; gap: 48px; } .vejl section { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; } .vejl video { margin: 0; } }
