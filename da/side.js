@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',vendt:'#F8E9D0',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
@@ -11,7 +11,7 @@ const vis=(nr,alt)=>{const nu=performance.now();for(const x of gemt){const t=x.e
 const tal=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 // Safaris bjælker følger med i samme tempo
 const bjaelke=til=>{cancelAnimationFrame(ur);const fra=tone,t0=performance.now(),trin=n=>{const p=Math.min(1,Math.max(0,(n-t0)/FT)),v=p*p*(3-2*p);tone=fra.map((c,i)=>c+(til[i]-c)*v);tema.content='rgb('+tone.slice(0,3).map(Math.round)+')';document.documentElement.style.backgroundColor='rgb('+tone.slice(3).map(Math.round)+')';if(p<1)ur=requestAnimationFrame(trin)};trin(t0+(stille?FT:0));};
-const skift=f=>{const foerst=!tone,til=[...tal(TONE[f]),...tal(f==='himmel'?'#DDEEF7':TONE[f])];ram.dataset.farve=f;if(foerst)tone=til;const l=document.createElement('div');l.className=f;lag.append(l);const ryd=()=>{while(lag.firstChild!==l&&l.parentNode)lag.firstChild.remove()};
+const skift=f=>{const foerst=!tone,til=[...tal(TONE[f]),...tal({himmel:'#DDEEF7',vendt:'#EBCB98'}[f]||TONE[f])];ram.dataset.farve=f;if(foerst)tone=til;const l=document.createElement('div');l.className=f;lag.append(l);const ryd=()=>{while(lag.firstChild!==l&&l.parentNode)lag.firstChild.remove()};
 if(foerst||stille)ryd();else{l.animate([{opacity:0},{opacity:1}],{duration:FT,easing:'ease-in-out'}).onfinish=ryd;faerdig=performance.now()+FT*.6}bjaelke(til)};
 const farv=()=>{vent=0;const g=innerHeight*(innerWidth>=760&&innerWidth<1050?.7:.78);let nr=0;emner.forEach((e,i)=>{if(e.getBoundingClientRect().top<g&&(i<2||nr===i-1))nr=i});if(scrollY<24)nr=0;const bund=innerHeight+scrollY>=document.documentElement.scrollHeight-4;if(bund)nr=emner.length-1;const f=emner[nr].dataset.f;if(!tone||ram.dataset.farve!==f)skift(f);vis(nr,bund)};
 const bed=()=>{if(!vent)vent=requestAnimationFrame(farv)};
@@ -36,9 +36,20 @@ const l=blød(P(t,LISTE,.45)),o=blød(P(t,LISTE+.75,.75)),q=P(t,LISTE+1.35,.35);
 raekker.forEach((e,j)=>e.style.transform=`translateY(${(j<2?j:j+o)*54}px)`);
 lo.style.opacity=P(t,LISTE+.12,.14);const s=1.1-.1*o-.02*Math.sin(q*Math.PI),k=l*(1-blød(q));lo.style.transform=`translateY(${-64+172*o}px) scale(${s})`;lo.style.boxShadow=k>.01?`0 0 0 .5px rgba(20,24,27,${.08*k}),0 12px 28px rgba(20,24,27,${.24*k})`:''};
 
-// hver scene kører én gang, når den er kommet til syne, og bliver stående på det sidste billede
-const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const io=new IntersectionObserver(l=>{if(!l.at(-1).isIntersecting)return;io.disconnect();let t0;const del1=e.closest('.sec>.wrap>*'),trin=n=>{if(del1&&(del1.classList.contains('toner')||n<(del1.klar||0))){requestAnimationFrame(trin);return}t0??=n;const t=Math.min((n-t0)/1000,slut);if(!window.stopScener)male(t);if(t<slut)requestAnimationFrame(trin)};requestAnimationFrame(trin)},{threshold:del});io.observe(e)};
+// hver scene kører i ring, mens den kan ses. Den stopper, når man ruller væk, og fortsætter samme sted, når man kommer tilbage (Mikael 30.12.2026).
+// Sidste billede står i HVIL sekunder, og så toner scenen ud og begynder forfra. Tryk på scenen, eller brug knappen, for at sætte den på pause
+const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches,HVIL=2.6,TON=.3;
+const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const del1=e.closest('.sec>.wrap>*'),flade=del1||e;let ses=false,pause=false,tid=0,sidst=0,ur=0,ton=0,faerdig=false;
+const trin=n=>{ur=0;if(!ses||pause||faerdig)return;if(del1&&(del1.classList.contains('toner')||n<(del1.klar||0))){sidst=0;ur=requestAnimationFrame(trin);return}
+if(sidst)tid+=Math.min(.1,(n-sidst)/1000);sidst=n;const ud=slut+HVIL;if(tid>=ud+TON){tid=0;ton=1}
+if(!window.stopScener){if(tid<=slut||tid>=ud||ton===1)faerdig=male(Math.min(tid,slut))==='stop';if(faerdig){flade.style.opacity='';return}
+if(tid>=ud)flade.style.opacity=1-(tid-ud)/TON;else if(ton){flade.style.opacity=tid<TON?tid/TON:'';if(tid>=TON)ton=0}}
+ur=requestAnimationFrame(trin)};
+const start=()=>{if(!ur&&ses&&!pause&&!faerdig){sidst=0;ur=requestAnimationFrame(trin)}};
+new IntersectionObserver(l=>{const r=l.at(-1);if(r.intersectionRatio>=del)ses=true;else if(r.intersectionRatio<Math.min(.25,del/2))ses=false;start()},{threshold:[0,Math.min(.25,del/2),del]}).observe(e);
+const k=document.createElement('button');k.type='button';k.className='filmpause';const vis=()=>{k.setAttribute('aria-label',pause?'Afspil filmen':'Sæt filmen på pause');k.classList.toggle('paa',pause);k.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${pause?'M7 4.500v15l12-7.500z" fill="currentColor':'M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round'}"/></svg>`};vis();
+if(getComputedStyle(flade).position==='static')flade.style.position='relative';flade.classList.add('film');flade.append(k);
+flade.addEventListener('click',h=>{if(faerdig||(h.target.closest('a,button,input,.gr')&&!k.contains(h.target)))return;pause=!pause;vis();start()})};
 scene(boks.querySelector('.kort'),male,SLUT,.55);
 
 // "Sig det højt": ordene skrives, mens han taler, med pauser hvor han tænker sig om
@@ -75,7 +86,7 @@ kr.forEach((e,k)=>{e.style.top=RY(k)+'px';e.querySelector('em').textContent=VORD
 const skm=E('.as'),raek=E('.as .ud');
 const enes=T=>{const u=T-1.6,t=u<2.6?u:Math.max(2.6,u-.9),pop1=blød(P(t,0,.7)),aab=blød(P(t,1.5,.6)),tilL=blød(P(t,10.1,.8)),lis=blød(P(t,9.9,.45));
 raek.style.opacity=t>0?0:1;skm.style.opacity=1-.72*blød(P(t,.1,.6));kt.style.opacity=t>0?1:0;
-const lil=innerWidth<760,ry=raek.offsetTop+raek.offsetHeight/2+6,h=76+320*aab,fra=(lil?(ry*.559+22)/.68:252+(ry-252)/.88)-104,s0=lil?.449:.62;// tallene for den lille telefon følger bred.css
+const lil=innerWidth<760,ry=raek.offsetTop+raek.offsetHeight/2+6,h=76+320*aab,fra=(lil?(ry*1.1-45)/.95:252+(ry-252)/.88)-104,s0=lil?.632:.62;// tallene for telefonen på mobil følger bred.css
 kt.style.height=h+'px';kt.style.transform=`translateY(${(fra+(150-fra)*pop1)*(1-aab)}px) scale(${s0+(1-s0)*pop1+.04*Math.sin(Math.PI*pop1)})`;
 kri.style.opacity=P(t,1.9,.4)*(1-P(t,9.6,.3));
 let svaret=0;kr.forEach((e,k)=>{const f=blød(P(t,2.9+k*.38,.6)),v=blød(P(t,5.5+k*.5,.7)),a=e.children[1],g=1-f;if(v>.6)svaret++;
