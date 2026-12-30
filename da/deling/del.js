@@ -37,7 +37,7 @@ const kør=(navn,e,male,slut,del)=>{prøv[navn]=male;scene(e,male,slut,del)};
 const klaret=(r,f)=>{$('i svg',r).style.opacity=f;$('span',r).style.opacity=1-.5*f};
 // toppen: kortet vokser ud af telefonen, og én opgave er klaret
 {const k=$('#topkort'),r=$$('.op2',k);kør('top',k.parentNode,t=>{const v=P(t,.6,.6);k.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';k.style.opacity=P(t,.6,.12);klaret(r[0],blød(P(t,2.3,.35)))},2.8,.5)}
-// fluebenet: Peter klarer opgaven, og det ses hos Anne
+// fluebenet: Jens klarer opgaven, og det ses hos Anne
 {const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(221,241,211,${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
 // gymnastiktøj: den faste opgave, og beskeden aftenen før hos den, der har den
 {const s=$('#gym'),k=$('.fk2',s),l=$$('.li3',k),la=$('.laas',s),m=$('.besk',s),h=$('.hvis',s);kør('gym',s,t=>{l.forEach((e,n)=>e.style.opacity=P(t,.8+n*.8,.35));const u=blød(P(t,4,.45));k.style.opacity=1-u;la.style.opacity=blød(P(t,4.2,.6));h.style.opacity=P(t,4.6,.3);

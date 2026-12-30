@@ -44,7 +44,7 @@ v.style.visibility=aab>0&&luk<1?'visible':'hidden';v.style.opacity=P(t,a+.35,.1)
 const y=Math.sin(Math.PI*P(t,a+1.2,.3));fra.style.transform=`scale(${1-.12*y})`;fra.style.opacity=t>=a+1.45?0:1;
 const x0=v.offsetLeft+fra.offsetLeft+27-(ug.offsetLeft+r.offsetLeft+sm.parentNode.offsetLeft+12),y0=v.offsetTop+fra.offsetTop+27-(ug.offsetTop+r.offsetTop+sm.parentNode.offsetTop+sm.offsetTop+12);
 im.style.opacity=t>=a+1.45?1:0;im.style.transform=f<1?`translate(${x0*(1-f)}px,${y0*(1-f)}px) scale(${1+1.25*(1-f)})`:'';em.style.transform=`translateX(${-31*(1-blød(P(t,a+1.45,.4)))}px)`}),6.3,.55)}
-// fluebenet: Peter klarer opgaven, og det ses hos Anne
+// fluebenet: Jens klarer opgaven, og det ses hos Anne
 {const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(221,241,211,${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
 // sedlen: fotoet af køleskabet, tæt på sedlen, billedet tages, ordene findes, og de bliver til to aftaler og en opgave
 {const k=$('#brev'),b=k.parentNode,[tx,ty,cx,cy,Z]=k.dataset.m.split(',').map(Number),vid=$('.vid',k),naer=$('.naer',k),em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);vid.style.transformOrigin=tx+'px '+ty+'px';naer.style.transformOrigin=cx+'px '+cy+'px';
