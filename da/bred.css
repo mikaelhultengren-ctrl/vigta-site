@@ -145,3 +145,5 @@
 
 /* luft mellem de to sætninger til virksomheder (Mikael 30.12.2026) */
 .fv .enigs .nysaet{display:block;margin-top:12px;text-wrap:inherit}
+/* iPhone: Safari viser sidens grundfarve bag statuslinjen og sin bjælke forneden. Grundfarven er den samme som øverst i baggrunden, og nederst toner baggrunden over i den, så der ikke er en kant (30.12.2026) */
+@supports (-webkit-touch-callout:none){.lag::after{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(rgba(var(--kant,244,235,221),0),rgb(var(--kant,244,235,221)))}}
