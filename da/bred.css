@@ -142,3 +142,6 @@
 @media (min-width:1240px){.tb .fu.sprog>summary{color:#70685A;font-weight:500}.tb .sprog>summary>*{translate:0 1px}.tb .sprog>summary i{border-color:currentColor;border-width:1.6px 1.6px 0 0}.tb .sprog>summary svg{stroke-width:1.6}}
 @media (min-width:1240px){.tb .sprog>summary>i{translate:0 .5px}}
 @media (max-width:365px){.fv .sec.enigs h2{font-size:33px}}@media (min-width:760px) and (max-width:819px){.fv .sec.enigs h2{font-size:42px}}
+
+/* luft mellem de to sætninger til virksomheder (Mikael 30.12.2026) */
+.fv .enigs .nysaet{display:block;margin-top:12px;text-wrap:inherit}
