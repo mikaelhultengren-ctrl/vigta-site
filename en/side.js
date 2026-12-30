@@ -27,7 +27,7 @@ svg.innerHTML='<defs>'+RAD.map((r,k)=>{const a=pkt(r,FOD[k]),b=pkt(r,topV(r)),c=
  +RAD.map((r,k)=>{const f=pkt(r,FOD[k]),q=r-5;return`<path d="${bue(k,1)}" fill="rgba(20,24,27,.07)"/><path class="fy" fill="url(#bg${k})"/><path id="bn${k}" d="M${p2(pkt(q,FOD[k]+.012))}A${q} ${q} 0 0 1 ${p2(pkt(q,topV(r)+.08))}" fill="none"/><text font-size="17.5" font-weight="800" dy="1.7"><textPath href="#bn${k}">${NAVN[k]}</textPath></text><text class="or" x="${f[0]+NX[k]}" y="789" text-anchor="middle" font-size="15" font-weight="700"></text>`}).join('');
 const fy=[...svg.querySelectorAll('.fy')],or=[...svg.querySelectorAll('.or')],blød=x=>x<.5?4*x**3:1-(2-2*x)**3/2,P=(t,a,d)=>Math.max(0,Math.min(1,(t-a)/d));
 // tre opgaver vurderes efter hinanden, og så ordnes listen. Kategorierne er regnet med appens egen regel
-const OPG=[{n:'Pay the tax bill',f:[.7,.3,1],o:['Large','Small','Very large'],r:[2,3],a:0,s:[.5,1.8,3.1],d:.9},{n:'Plan summer holiday',f:[.7,.7,.5],o:['Large','Large','Medium'],r:[4,4],a:5.2,s:[.4,1.1,1.8],d:.7}],LISTE=8.7,SLUT=10.9;
+const OPG=[{n:'Pay the tax bill',f:[.7,.3,1],o:['High','Low','Very high'],r:[2,3],a:0,s:[.5,1.8,3.1],d:.9},{n:'Plan summer trip',f:[.7,.7,.5],o:['High','High','Medium'],r:[4,4],a:5.2,s:[.4,1.1,1.8],d:.7}],LISTE=8.7,SLUT=10.9;
 const titel=boks.querySelector('.kort>.ti0'),lst=boks.querySelector('.lst'),raekker=[...lst.querySelectorAll('.lr')],lo=boks.querySelector('.lo'),vurd=[...boks.querySelectorAll('.kort>:not(.lst):not(.lo)')];
 const male=t=>{let i=0;while(i<1&&t>=OPG[i+1].a)i++;const p=OPG[i],u=t-p.a,ud=i<1?P(t,OPG[i+1].a-.3,.3):0;if(titel.textContent!==p.n)titel.textContent=p.n;titel.style.opacity=(i?P(u,0,.25):1)*(1-ud);
 p.s.forEach((s,k)=>{fy[k].setAttribute('d',bue(k,p.f[k]*blød(P(u,s,p.d))*(1-blød(ud))));if(or[k].textContent!==p.o[k])or[k].textContent=p.o[k];or[k].style.opacity=P(u,s+p.d*.6,.25)*(1-ud)});
@@ -47,7 +47,7 @@ if(tid>=ud)flade.style.opacity=1-(tid-ud)/TON;else if(ton){flade.style.opacity=t
 ur=requestAnimationFrame(trin)};
 const start=()=>{if(!ur&&ses&&!pause&&!faerdig){sidst=0;ur=requestAnimationFrame(trin)}};
 new IntersectionObserver(l=>{const r=l.at(-1);if(r.intersectionRatio>=del)ses=true;else if(r.intersectionRatio<Math.min(.25,del/2))ses=false;start()},{threshold:[0,Math.min(.25,del/2),del]}).observe(e);
-const k=document.createElement('button');k.type='button';k.className='filmpause';const vis=()=>{k.setAttribute('aria-label',pause?'Play the film':'Pause the film');k.classList.toggle('paa',pause);k.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${pause?'M7 4.500v15l12-7.500z" fill="currentColor':'M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round'}"/></svg>`};vis();
+const k=document.createElement('button');k.type='button';k.className='filmpause';const vis=()=>{k.setAttribute('aria-label',pause?'Play the video':'Pause the video');k.classList.toggle('paa',pause);k.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${pause?'M7 4.500v15l12-7.500z" fill="currentColor':'M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round'}"/></svg>`};vis();
 if(getComputedStyle(flade).position==='static')flade.style.position='relative';flade.classList.add('film');flade.append(k);
 flade.addEventListener('click',h=>{if(faerdig||(h.target.closest('a,button,input,.gr')&&!k.contains(h.target)))return;pause=!pause;vis();start()})};
 scene(boks.querySelector('.kort'),male,SLUT,.55);
@@ -66,7 +66,7 @@ scene(bobl.closest('.tale'),skriv,BK(2)+.9,.6);
 // "Samarbejde": kortet Hjemme kommer frem, opgaven får en ansvarlig og trækkes over i kalenderen
 const tt=document.querySelector('.sam .tt'),kort=tt.querySelector('.l0'),til=kort.querySelector('.til'),F=q=>til.querySelector(q),flade=F('.tfl'),lille=F(':scope>div>small'),ans=lille.firstChild,tidE=lille.lastChild,pop=F('.tildel'),valgt=pop.querySelector('.pe0'),andre=[...kort.children].filter(e=>e!==til),bag=tt.querySelector('.bagt'),gl=bag.querySelector('.r0'),kal=tt.querySelector('.kald'),sk2=tt.querySelector('.sk2'),nyE=kal.querySelector('.ny'),loft=document.createElement('div');
 // det, der trækkes, ligner opgaven på listen. Først når det er landet, bliver det til en aftale i kalenderen
-loft.className='fl0 loft';loft.innerHTML='<div class="tr"><i class="ri"></i><div><span>Book summer holiday</span><small><b class="av ap16"></b></small></div></div>';tt.append(loft);
+loft.className='fl0 loft';loft.innerHTML='<div class="tr"><i class="ri"></i><div><span>Book summer trip</span><small><b class="av ap16"></b></small></div></div>';tt.append(loft);
 const sted=e=>{let x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;for(;e&&e!==tt;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return[x,y+h/2]};
 const tildel=t=>{const frem=blød(P(t,1.5,.6))-blød(P(t,5.75,.6)),ind=blød(P(t,3,.3)),ud=P(t,4.8,.2),v=P(t,4.05,.15),f=blød(P(t,4.9,.35)),tryk=P(t,2.5,.2),kf=blød(P(t,5.35,.35)),loeft=blød(P(t,5.45,.25)),d=blød(P(t,5.75,1)),land=blød(P(t,6.75,.25));
 kort.style.transform=frem?`scale(${1+.24*frem})`:'';kort.style.zIndex=frem&&t<5.35?5:'';bag.style.opacity=1-.62*frem;const n=1-.72*ind*(1-ud);andre.forEach(e=>e.style.opacity=n);
@@ -81,7 +81,7 @@ scene(kort,tildel,7.4,.8);
 
 // "Bliv enige på arbejdet": opgaven fremhæves, fem personer får hver sit kriterium og vurderer det, og opgaven lander i porteføljen
 const enig=document.getElementById('enig'),E=q=>enig.querySelector(q),EA=q=>[...enig.querySelectorAll(q)],kt=E('.kt2'),pt=E('.pt'),kri=E('.kri'),sta=E('.sta'),res=E('.res3'),op=E('.op'),opI=op.lastChild,pl=EA('.kt2>.lr:not(.op)'),kr=EA('.kr3');
-const VAL=[4,5,3,4,3],VORD=['','Very small','Small','Medium','Large','Very large'],RY=k=>108+k*54;
+const VAL=[4,5,3,4,3],VORD=['','Very low','Low','Medium','High','Very high'],RY=k=>108+k*54;
 kr.forEach((e,k)=>{e.style.top=RY(k)+'px';e.querySelector('em').textContent=VORD[VAL[k]]});
 const skm=E('.as'),raek=E('.as .ud');
 const enes=T=>{const u=T-1.6,t=u<2.6?u:Math.max(2.6,u-.9),pop1=blød(P(t,0,.7)),aab=blød(P(t,1.5,.6)),tilL=blød(P(t,10.1,.8)),lis=blød(P(t,9.9,.45));
