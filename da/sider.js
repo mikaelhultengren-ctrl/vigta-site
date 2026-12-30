@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const LYSE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'},MOERKE={himmel:'#17323F',lys:'#14191C',sand:'#1F1A13',vendt:'#3A2A12',groen:'#14271F',varm:'#321F14',creme:'#161514',moerk:'#2A1E18'},NAT=matchMedia('(prefers-color-scheme:dark)'),TONE={},vaelgTone=()=>Object.assign(TONE,NAT.matches?MOERKE:LYSE);vaelgTone();NAT.addEventListener('change',()=>{vaelgTone();skift(ram.dataset.farve)});
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
@@ -41,7 +41,7 @@ const bogst=p=>{const b=[];[...p.childNodes].forEach(n=>{if(n.nodeType!==3)retur
 om('#roen',k=>{const r=[...k.children].filter(e=>e.dataset.ned!==undefined);kør('top',k,t=>{const v=blød(P(t,1.4,1.4));r.forEach(e=>e.style.opacity=1-.6*v)},2.8,.3)});
 om('#toptale',k=>{const f=$$('.fund',k),b=bogst($('.sp p',k));kør('top',k,t=>{b.forEach((s,i)=>s.style.opacity=t>=.5+i*.045?1:0);f.forEach((e,n)=>frem(e,t,.9+b.length*.045+n*.4))},1.4+b.length*.045+f.length*.4,.3)});
 om('#topkort',k=>{kør('top',k.parentNode,t=>{const v=P(t,.6,.6);k.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';k.style.opacity=P(t,.6,.12)},1.4,.5)});
-if($('#kal')){const k=$('#kal'),kil=$$('.kilder span',k);kør('kal',k,t=>kil.forEach((e,n)=>{const a=.7+n*1.25,v=blød(P(t,a,.35));e.style.background=`color-mix(in srgb,#DDF1D3 ${v*100}%,#fff)`;$$('.q'+n,k).forEach((x,j)=>{const f=blød(P(t,a+.2+j*.22,.6)),z=e.offsetTop+e.offsetHeight-x.parentNode.offsetTop-x.offsetTop;x.style.opacity=P(t,a+.2+j*.22,.25);x.style.transform=f<1?`translateY(${z*(1-f)}px) scale(${.7+.3*f})`:'';x.style.zIndex=f<1?3:''})}),4.8,.5)}
+if($('#kal')){const k=$('#kal'),kil=$$('.kilder span',k);kør('kal',k,t=>kil.forEach((e,n)=>{const a=.7+n*1.25,v=blød(P(t,a,.35));e.style.background=`color-mix(in srgb,var(--qBDDF1D3,#DDF1D3) ${v*100}%,var(--qBFFFFFF,#fff))`;$$('.q'+n,k).forEach((x,j)=>{const f=blød(P(t,a+.2+j*.22,.6)),z=e.offsetTop+e.offsetHeight-x.parentNode.offsetTop-x.offsetTop;x.style.opacity=P(t,a+.2+j*.22,.25);x.style.transform=f<1?`translateY(${z*(1-f)}px) scale(${.7+.3*f})`:'';x.style.zIndex=f<1?3:''})}),4.8,.5)}
 if($('#spoerg')){const k=$('#spoerg'),b=k.parentNode,sp=$('.sp',b),p=$('p',sp),bog=[];[...p.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const c of n.data){const s=document.createElement('span');s.textContent=c;f.append(s);bog.push(s)}n.replaceWith(f)});
 const hul=$('.hul',k),tr=$('.tr2',k),kn=$('.kn2',k),kb=$$('b',kn),ov=$('.ov',k),A=1+bog.length*.05+.5;
 kør('spoerg',b,t=>{const v=P(t,.35,.55);sp.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';sp.style.opacity=P(t,.35,.12);bog.forEach((s,i)=>s.style.opacity=t>=1+i*.05?1:0);

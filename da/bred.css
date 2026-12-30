@@ -1,14 +1,14 @@
 /* Fælles for de danske sider: den faste topbjælke og den brede opsætning på computer. Hentes efter sidens egen stil. */
-.tb{position:fixed;z-index:20;left:10px;right:10px;top:8px;height:64px;padding:0 13px 0 20px;box-sizing:border-box;display:flex;align-items:center;gap:6px;border-radius:32px;color:#14181B;font:600 16px/22px Nunito Sans,system-ui,sans-serif;transition:background-color .25s,box-shadow .25s}
-.tb.rullet,.tb:has(details[open]){background-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px rgba(20,24,27,.08),0 8px 26px rgba(40,34,28,.14)}
+.tb{position:fixed;z-index:20;left:10px;right:10px;top:8px;height:64px;padding:0 13px 0 20px;box-sizing:border-box;display:flex;align-items:center;gap:6px;border-radius:32px;color:var(--qT14181B,#14181B);font:600 16px/22px Nunito Sans,system-ui,sans-serif;transition:background-color .25s,box-shadow .25s}
+.tb.rullet,.tb:has(details[open]){background-color:var(--qBFFFFFF-9,rgba(255,255,255,.9));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--qS14181B-08,rgba(20,24,27,.08)),0 8px 26px var(--qS28221C-14,rgba(40,34,28,.14))}
 .tb a{color:inherit;text-decoration:none}.tb .navn{display:flex;margin-right:auto}.tb .navn img{display:block;width:120px;height:auto}
 .tb .fan{display:none}
-.tb .gratis{height:38px;padding:0 17px;border-radius:19px;background:#fff;color:#00714F;font-weight:700;font-size:15px;line-height:38px;box-shadow:0 0 0 1px rgba(20,24,27,.08),0 2px 8px rgba(20,24,27,.14);white-space:nowrap;position:relative}.tb .gratis::after{content:"";position:absolute;inset:-4px 0}
-.tb .bu summary{margin:0 -4px 0 0}.tb .bu i{background:#14181B}.tb .bu div{left:0;right:0;top:72px}
-.tb a:focus-visible,.tb summary:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
+.tb .gratis{height:38px;padding:0 17px;border-radius:19px;background:var(--qKFFFFFF,#fff);color:var(--qT00714F,#00714F);font-weight:700;font-size:15px;line-height:38px;box-shadow:0 0 0 1px var(--qS14181B-08,rgba(20,24,27,.08)),0 2px 8px var(--qS14181B-14,rgba(20,24,27,.14));white-space:nowrap;position:relative}.tb .gratis::after{content:"";position:absolute;inset:-4px 0}
+.tb .bu summary{margin:0 -4px 0 0}.tb .bu i{background:var(--qT14181B,#14181B)}.tb .bu div{left:0;right:0;top:72px}
+.tb a:focus-visible,.tb summary:focus-visible{outline:3px solid var(--qD0C8165,#0C8165);outline-offset:2px}
 .fv .sec.top{padding-top:72px!important}[id=paa-arbejde]{scroll-margin-top:-30px}
 /* Fotoet, der bliver til aftaler og opgaver */
-.fotoet{position:absolute;left:0;top:0;width:356px;height:445px;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 18px 34px rgba(40,34,28,.24)}.fotoet>*,.naer>*{position:absolute}.fotoet .vid,.fotoet .naer{left:0;top:0;width:356px;height:445px;display:block}.naer{overflow:hidden;isolation:isolate}
+.fotoet{position:absolute;left:0;top:0;width:356px;height:445px;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 18px 34px var(--qS28221C-24,rgba(40,34,28,.24))}.fotoet>*,.naer>*{position:absolute}.fotoet .vid,.fotoet .naer{left:0;top:0;width:356px;height:445px;display:block}.naer{overflow:hidden;isolation:isolate}
 .papir{isolation:isolate;left:27px;top:21px;width:303px;height:432px;box-sizing:border-box;padding:26px 24px}.fv .papir p{font:400 16px/24px Georgia,"Times New Roman",serif;color:#2A2723;margin:0 0 12px;text-align:left}.fv .papir p:first-child{font-weight:700;font-size:18px}
 .papir em{position:relative;font-style:normal;white-space:nowrap}.papir em::before,.mk::before{content:"";position:absolute;z-index:-1;inset:0 -3px;border-radius:5px;background:#A9E0CB;transform:scaleX(var(--m1,0));transform-origin:0 50%}.mk{height:24px;mix-blend-mode:multiply}.mk::before{z-index:0}
 .fotoet .kam{inset:18px}.fotoet .kam i{border-color:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.35))}.fotoet .blitz{border-radius:0}.fotoet~.fund{left:16px;right:16px}
@@ -17,7 +17,7 @@
 @media (max-width:759px){#topkort{zoom:.9}.fv .sec.top .in h1{margin-bottom:18px}.fv .sec.top .in .pr{margin-top:24px}}
 @media (min-width:760px){
 .tb{left:20px;right:20px;top:12px;height:72px;border-radius:36px;padding:0 16px 0 26px}.tb .navn{margin-right:26px}.tb .navn img{width:132px}
-.tb .bu{display:none}.tb .fan{display:flex;gap:4px;margin-right:auto}.tb .fan a{padding:9px 15px;border-radius:20px;white-space:nowrap}.tb .fan a:hover{background:rgba(20,24,27,.06)}.tb .fan a[aria-current]{background:rgba(20,24,27,.09)}
+.tb .bu{display:none}.tb .fan{display:flex;gap:4px;margin-right:auto}.tb .fan a{padding:9px 15px;border-radius:20px;white-space:nowrap}.tb .fan a:hover{background:var(--qB14181B-06,rgba(20,24,27,.06))}.tb .fan a[aria-current]{background:var(--qB14181B-09,rgba(20,24,27,.09))}
 .fv .sec.top{padding-top:96px!important}.fv .sec.top.selvtop>.in{grid-row:1;grid-column:1}.fv .selvtop>.hf{grid-row:1;grid-column:2}}
 @media (min-width:1050px){
 .tb{left:28px;right:28px;padding-left:calc(4vw - 28px)}.tb .gratis{height:42px;line-height:42px;border-radius:21px;padding:0 22px;font-size:16px}
@@ -33,9 +33,9 @@
 @media (prefers-reduced-motion:reduce){.tb{transition:none}}
 
 /* Toppen af forsiden: overskriften er mindre og står friere, underteksten er lettere, og knappen er større */
-.fv .top.nytop .pr .btn.proev{background:#fff;color:#14181B;font-size:17px;font-weight:700;line-height:22px;padding:12px 30px;border-radius:24px;box-shadow:0 0 0 1px rgba(20,24,27,.06),0 6px 16px rgba(60,46,30,.16)}
-.fv .sec.top.nytop .in .paa{margin:12px 0 0;font-size:14px;line-height:18px;font-weight:500;color:#5A534B}
-.fv .sec.top.nytop .in .ru{font-weight:500;color:#4A443D}
+.fv .top.nytop .pr .btn.proev{background:var(--qKFFFFFF,#fff);color:var(--qT14181B,#14181B);font-size:17px;font-weight:700;line-height:22px;padding:12px 30px;border-radius:24px;box-shadow:0 0 0 1px var(--qS14181B-06,rgba(20,24,27,.06)),0 6px 16px var(--qS3C2E1E-16,rgba(60,46,30,.16))}
+.fv .sec.top.nytop .in .paa{margin:12px 0 0;font-size:14px;line-height:18px;font-weight:500;color:var(--qT5A534B,#5A534B)}
+.fv .sec.top.nytop .in .ru{font-weight:500;color:var(--qT4A443D,#4A443D)}
 @media (max-width:759px){.fv .sec.top.nytop{padding-top:92px!important}.fv .sec.top.nytop .in h1{font-size:11.4cqw;line-height:1.05;letter-spacing:-.028em;margin-bottom:14px}.fv .sec.top.nytop .in .ru{font-size:4.35cqw}.fv .sec.top.nytop .in .pr{margin-top:20px}.fv .top.nytop .film18{zoom:.93;margin-top:-16px;margin-left:auto;margin-right:auto}}
 @media (min-width:1050px){.fv .sec.top.nytop .in h1{font-size:min(6.2vw,108px);line-height:1.02}}
 .fv .sec.top.nytop .in .paa{white-space:nowrap}
@@ -49,7 +49,7 @@
 .bw{position:absolute;inset:0;pointer-events:none}.fv .fri.tale .tav{display:none}
 @media (max-width:759px){
 .fv .fri.tale{height:313px;margin-left:calc(50% - 180px);margin-right:0}.fv .fri.tale>img{position:absolute;top:0;left:50%;width:216.900px;max-width:none;margin-left:-85.600px;clip-path:inset(0 26% 0 0)}
-.fv .fri.tale .bw{width:360px;left:50%;right:auto;bottom:auto;height:260px;margin-left:-117px;top:0;transform:scale(.8);transform-origin:0 0}.fv .fri.tale .tav{display:block;position:absolute;left:304px;top:186px;width:50px;height:50px;box-sizing:border-box;border:2.500px solid #fff;border-radius:50%;box-shadow:0 4px 12px rgba(20,24,27,.25)}
+.fv .fri.tale .bw{width:360px;left:50%;right:auto;bottom:auto;height:260px;margin-left:-117px;top:0;transform:scale(.8);transform-origin:0 0}.fv .fri.tale .tav{display:block;position:absolute;left:304px;top:186px;width:50px;height:50px;box-sizing:border-box;border:2.500px solid var(--qDFFFFFF,#fff);border-radius:50%;box-shadow:0 4px 12px var(--qS14181B-25,rgba(20,24,27,.25))}
 .fv .fri.tale .mn.mt{width:360px;left:50%;right:auto;margin-left:-121px;top:3px;transform:scale(.85);transform-origin:0 0}
 #paa-arbejde{scroll-margin-top:28px}
 .fv .pri .buer,.fv .enigs .buer{margin-left:calc(50% - 178px);margin-right:0}.fv .pri .buer{height:313px}.fv .pri .buer .tlf{zoom:.559;left:190.500px}.fv .pri .buer .mn{transform:translateY(-22px) scale(.68);transform-origin:50% 0}
@@ -60,52 +60,52 @@
 /* Menuen på telefonen (Mikael 29.12.2026): smal, let gennemsigtig, emnerne til højre, og den rulles ned (links.js).
    Bjælkens egen sløring ligger i ::before, ellers kan menuen ikke sløre siden bag sig */
 .tb.rullet,.tb:has(details[open]){background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-.tb::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;opacity:0;transition:opacity .25s;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px rgba(20,24,27,.08),0 8px 26px rgba(40,34,28,.14);pointer-events:none}
+.tb::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;opacity:0;transition:opacity .25s;background:var(--qBFFFFFF-9,rgba(255,255,255,.9));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px var(--qS14181B-08,rgba(20,24,27,.08)),0 8px 26px var(--qS28221C-14,rgba(40,34,28,.14));pointer-events:none}
 .tb.rullet::before{opacity:1}
-.tb .bu div{left:auto;right:0;width:204px;padding:10px 20px 12px;border-radius:26px;text-align:right;background:rgba(253,252,249,.74);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px rgba(20,24,27,.1),0 18px 40px rgba(40,34,28,.2)}
-.tb .bu p{color:#55514A}.tb .bu hr{background:rgba(20,24,27,.16)}
+.tb .bu div{left:auto;right:0;width:204px;padding:10px 20px 12px;border-radius:26px;text-align:right;background:var(--qBFDFCF9-74,rgba(253,252,249,.74));-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px var(--qS14181B-1,rgba(20,24,27,.1)),0 18px 40px var(--qS28221C-2,rgba(40,34,28,.2))}
+.tb .bu p{color:var(--qT55514A,#55514A)}.tb .bu hr{background:var(--qB14181B-16,rgba(20,24,27,.16))}
 .tb .bu.lukker i:nth-child(n){transform:none;opacity:1}
 /* "Prøv gratis" i bjælken har samme kant og dybde på alle sider */
-.tb .gratis.gratis{background:#FBF7F1;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .7px #F1EBE2,0 1.6px 0 .4px #D8D2CA,0 4px 7px rgba(60,50,40,.13)}
-.tb .gratis.gratis:active{translate:0 1.2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .7px #E7E0D5,0 .4px 0 .4px #D8D2CA,0 1px 3px rgba(60,50,40,.13)}
+.tb .gratis.gratis{background:var(--qBFBF7F1,#FBF7F1);box-shadow:inset 0 1px 0 var(--qSFFFFFF-9,rgba(255,255,255,.9)),0 0 0 .7px var(--qSF1EBE2,#F1EBE2),0 1.6px 0 .4px var(--qSD8D2CA,#D8D2CA),0 4px 7px var(--qS3C3228-13,rgba(60,50,40,.13))}
+.tb .gratis.gratis:active{translate:0 1.2px;box-shadow:inset 0 1px 0 var(--qSFFFFFF-9,rgba(255,255,255,.9)),0 0 0 .7px var(--qSE7E0D5,#E7E0D5),0 .4px 0 .4px var(--qSD8D2CA,#D8D2CA),0 1px 3px var(--qS3C3228-13,rgba(60,50,40,.13))}
 /* På telefonen står "Prøv gratis" kun i bjælken, ikke også under overskriften */
 @media (max-width:759px){.fv .top.nytop .pr .btn.proev{display:none}.fv .sec.top.nytop .in .pr{margin-top:0}}
 /* Bjælken og menuerne er lavet af det samme: farve, sløring, kant, skygge og runding (Mikael 29.12.2026) */
 .tb,.tb::before,.tb .bu div,.tb .fu div{border-radius:26px}
-.tb::before,.tb .bu div,.tb .fu div{background:rgba(253,252,249,.74);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px rgba(20,24,27,.1),0 18px 40px rgba(40,34,28,.2)}
+.tb::before,.tb .bu div,.tb .fu div{background:var(--qBFDFCF9-74,rgba(253,252,249,.74));-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px var(--qS14181B-1,rgba(20,24,27,.1)),0 18px 40px var(--qS28221C-2,rgba(40,34,28,.2))}
 /* Nunito Sans (Mikael 29.12.2026) er lidt bredere end den gamle skrift. Lidt tættere bogstaver holder linjerne, hvor de var */
 @media (max-width:759px){.fv .sec h2{letter-spacing:-.04em}.fv .sec p{letter-spacing:-.012em}}
 /* Menuen i grupper (Mikael 30.12.2026): sandfarvet og let gennemsigtig, tekst til venstre, tynde streger og grupper, der foldes ud */
 .tb .fu{position:relative}.tb summary::-webkit-details-marker{display:none}
-.tb .fu>summary{list-style:none;cursor:pointer;padding:9px 32px 9px 15px;border-radius:20px;position:relative;white-space:nowrap}.tb .fu>summary:hover{background:rgba(20,24,27,.06)}.tb .fu.nu>summary{background:rgba(20,24,27,.09)}
+.tb .fu>summary{list-style:none;cursor:pointer;padding:9px 32px 9px 15px;border-radius:20px;position:relative;white-space:nowrap}.tb .fu>summary:hover{background:var(--qB14181B-06,rgba(20,24,27,.06))}.tb .fu.nu>summary{background:var(--qB14181B-09,rgba(20,24,27,.09))}
 .tb .fu>summary::after,.tb .mg>summary::after{content:"";position:absolute;right:16px;top:16px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
 .tb .fu[open]>summary::after,.tb .mg[open]>summary::after{transform:translateY(4px) rotate(225deg)}
-.tb .bu>div,.tb .fu>div{background:rgba(255,248,234,.58);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 0 0 .5px rgba(110,82,40,.3),0 1px 0 rgba(110,82,40,.22),0 14px 30px rgba(70,50,20,.18);border-radius:26px;text-align:left}
-.tb::before{background:rgba(255,250,240,.56);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
-.tb .fu>div{position:absolute;left:0;top:54px;min-width:236px;padding:6px 20px}.tb .fan .fu>div a{display:block;padding:13px 0;border-radius:0;font-size:17px;line-height:22px;background:none!important;white-space:nowrap}.tb .fan .fu>div a:hover{color:#00714F}
-.tb .fu>div a+a,.tb .bu>div>*+*{border-top:1px solid rgba(110,82,40,.24)!important}.tb .fan [aria-current]{color:#00714F}
+.tb .bu>div,.tb .fu>div{background:var(--qBFFF8EA-58,rgba(255,248,234,.58));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 0 0 .5px var(--qS6E5228-3,rgba(110,82,40,.3)),0 1px 0 var(--qS6E5228-22,rgba(110,82,40,.22)),0 14px 30px var(--qS463214-18,rgba(70,50,20,.18));border-radius:26px;text-align:left}
+.tb::before{background:var(--qBFFFAF0-56,rgba(255,250,240,.56));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.tb .fu>div{position:absolute;left:0;top:54px;min-width:236px;padding:6px 20px}.tb .fan .fu>div a{display:block;padding:13px 0;border-radius:0;font-size:17px;line-height:22px;background:none!important;white-space:nowrap}.tb .fan .fu>div a:hover{color:var(--qT00714F,#00714F)}
+.tb .fu>div a+a,.tb .bu>div>*+*{border-top:1px solid var(--qD6E5228-24,rgba(110,82,40,.24))!important}.tb .fan [aria-current]{color:var(--qT00714F,#00714F)}
 .tb .bu>div{left:auto;right:0;top:74px;width:272px;padding:4px 20px;box-sizing:border-box;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto}
 .tb .bu>div a,.tb .mg>summary{display:block;padding:12px 0;font-size:19px;line-height:24px;font-weight:600;border:0}
 .tb .bu .mg>summary{position:relative;list-style:none;cursor:pointer;width:auto;height:auto;margin:0;border-radius:0}.tb .mg>summary::after{right:4px;top:17px}
-.tb .bu .mg>p{margin:0;padding:0 0 10px;color:inherit;font:inherit}.tb .bu .mg>p a{padding:10px 0 10px 14px;font-size:17px;line-height:22px;font-weight:500}.tb .bu [aria-current]{color:#00714F;font-weight:700!important}
+.tb .bu .mg>p{margin:0;padding:0 0 10px;color:inherit;font:inherit}.tb .bu .mg>p a{padding:10px 0 10px 14px;font-size:17px;line-height:22px;font-weight:500}.tb .bu [aria-current]{color:var(--qT00714F,#00714F);font-weight:700!important}
 @media (prefers-reduced-motion:reduce){.tb summary::after{transition:none!important}}
 /* Der er ikke plads til alle grupper i bjælken på smalle tablets, så de har samme menu som telefonen */
 @media (min-width:760px) and (max-width:1239px){.tb .fan{display:none}.tb .navn{margin-right:auto}.tb .bu{display:block}.tb .bu>div{top:82px}}
 /* Rullegardinerne åbner, når musen rører menupunktet (links.js). Feltet over listen holder den åben på vej ned. Bjælken kommer kun frem, når siden er rullet ned (Mikael 30.12.2026) */
 .tb .fu>div::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
 /* Platforme: fire ikoner i alle bredder, teksten læses kun op (Mikael 30.12.2026). Hvert ikon er skåret til sin egen bredde, så rækken er midt for øjet */
-.plftekst{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.plfikon{display:flex;justify-content:center;align-items:center;gap:18px}.plfikon svg{display:block;overflow:visible;flex:none;fill:none;stroke:#4A3F30;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media (min-width:760px){.fv .sec.top.nytop .in .pr{width:max-content}.fv .sec.top.nytop .in .paa{margin-top:18px}}
+.plftekst{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.plfikon{display:flex;justify-content:center;align-items:center;gap:18px}.plfikon svg{display:block;overflow:visible;flex:none;fill:none;stroke:var(--qF4A3F30,#4A3F30);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media (min-width:760px){.fv .sec.top.nytop .in .pr{width:max-content}.fv .sec.top.nytop .in .paa{margin-top:18px}}
 
 /* "Log ind" i bjælken (Mikael 30.12.2026, valg 4a): lys flade, svag kant og lidt skygge. Fladen er altid gennemsigtig, også når siden er rullet */
-.tb .logind{display:none}@media (min-width:760px){.tb .logind{display:flex;align-items:center;gap:11px;height:42px;padding:1px 17.25px 0 18px;border-radius:21px;margin-right:14px;box-sizing:border-box;font-weight:700;font-size:16px;line-height:42px;white-space:nowrap;color:#14181B;text-decoration:none;position:relative;background:rgba(255,255,255,.34);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}.tb .logind img{height:12px;width:16px;display:block;margin-top:-1px}.tb .logind:active{translate:0 1px}}
+.tb .logind{display:none}@media (min-width:760px){.tb .logind{display:flex;align-items:center;gap:11px;height:42px;padding:1px 17.25px 0 18px;border-radius:21px;margin-right:14px;box-sizing:border-box;font-weight:700;font-size:16px;line-height:42px;white-space:nowrap;color:var(--qT14181B,#14181B);text-decoration:none;position:relative;background:var(--qBFFFFFF-34,rgba(255,255,255,.34));box-shadow:0 0 0 .7px var(--qS4A3A1C-09,rgba(74,58,28,.09)),0 1px 0 .2px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 2px 4px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 5px 12px var(--qS4A3A1C-14,rgba(74,58,28,.14))}.tb .logind img{height:12px;width:16px;display:block;margin-top:-1px}.tb .logind:active{translate:0 1px}}
 /* "Log ind" nederst i telefonens menu (Mikael 30.12.2026): lille knap, midt i menuen. Ikonet er skåret til sin egen kant (maerke-taet.svg), så ikon og tekst tilsammen står midt i knappen for øjet */
 .tb .bu .logbund{margin:0;padding:16px 0 14px;display:flex;justify-content:center;color:inherit;font:inherit}
-.tb .bu .logbund a{display:flex;align-items:center;gap:11px;height:42px;padding:1px 19.25px 0 20px;border-radius:21px;box-sizing:border-box;font-weight:700;font-size:16px;line-height:42px;white-space:nowrap;color:#14181B;background:rgba(255,255,255,.42);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}
+.tb .bu .logbund a{display:flex;align-items:center;gap:11px;height:42px;padding:1px 19.25px 0 20px;border-radius:21px;box-sizing:border-box;font-weight:700;font-size:16px;line-height:42px;white-space:nowrap;color:var(--qT14181B,#14181B);background:var(--qBFFFFFF-42,rgba(255,255,255,.42));box-shadow:0 0 0 .7px var(--qS4A3A1C-09,rgba(74,58,28,.09)),0 1px 0 .2px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 2px 4px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 5px 12px var(--qS4A3A1C-14,rgba(74,58,28,.14))}
 .tb .bu .logbund a:active{translate:0 1px}.tb .bu .logbund img{width:16px;height:12px;display:block;margin-top:-1px}
 @media (min-width:760px){.tb .bu .logbund{display:none}}
 /* "Prøv gratis" under teksten i toppen har samme flade, kant og skygge som "Log ind" i bjælken (Mikael 30.12.2026). Knappen i bjælken er uændret */
-.forrest .knf .kn,.fv .sec.top.nytop .pr .btn.proev{background:rgba(255,255,255,.34);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}
-.forrest .knf .kn:active{translate:0 1px;box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 1px 3px rgba(74,58,28,.14)}
+.forrest .knf .kn,.fv .sec.top.nytop .pr .btn.proev{background:var(--qBFFFFFF-34,rgba(255,255,255,.34));box-shadow:0 0 0 .7px var(--qS4A3A1C-09,rgba(74,58,28,.09)),0 1px 0 .2px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 2px 4px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 5px 12px var(--qS4A3A1C-14,rgba(74,58,28,.14))}
+.forrest .knf .kn:active{translate:0 1px;box-shadow:0 0 0 .7px var(--qS4A3A1C-09,rgba(74,58,28,.09)),0 1px 0 .2px var(--qS4A3A1C-1,rgba(74,58,28,.1)),0 1px 3px var(--qS4A3A1C-14,rgba(74,58,28,.14))}
 /* Teksten i knapperne står midt mellem over- og underkant, målt på de store bogstaver (Mikael 30.12.2026). Skriften sidder ellers 1 px for højt i sin linje i de størrelser, der er nævnt her */
 @media (min-width:821px){.forrest .knf .kn{padding-top:2px}}@media (min-width:1050px){.tb .gratis.gratis{line-height:44px}}
 .fv .sec.top.nytop .pr .btn.proev{padding-top:13px;padding-bottom:11px}.fv .sec.end .pr .btn{position:relative;padding-top:14px;padding-bottom:12px}
@@ -113,33 +113,33 @@
 .tb .navn img{translate:0 -2px}.tb .fan>a,.tb .fu>summary{padding-top:10px;padding-bottom:8px}.tb .fu>summary::after{top:15px}
 /* Sprog (Mikael 30.12.2026): globus, kode og pil. På computer to spalter under knappen, på telefon et ark fra bunden. Sprogene står i links.js */
 .sprogliste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;gap:2px 4px}
-.sprogliste a{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;min-height:44px;padding:0 14px;border-radius:16px;font:600 17px/22px Nunito Sans,system-ui,sans-serif;color:#14181B;text-decoration:none}
-.sprogliste a:hover{background:rgba(74,58,28,.07)}.sprogliste a[aria-current]{color:#00714F;background:rgba(0,113,79,.1)}.sprogliste a:focus-visible,.sprogark button:focus-visible,.sprogbund button:focus-visible{outline:3px solid #0C8165;outline-offset:1px}
-.tb .sprog{display:none}.tb .sprog>summary,.tb .bu .sprogbund button{display:flex;align-items:center;gap:7px;color:#5C5548;font:600 17px/24px Nunito Sans,system-ui,sans-serif;white-space:nowrap}
-.tb .sprog>summary::after{display:none}.tb .sprog>summary i,.tb .bu .sprogbund i{position:static;display:block;width:7px;height:7px;box-sizing:content-box;margin:0 3px;border:solid #14181B;border-width:2px 2px 0 0;background:none;border-radius:0;transform:rotate(45deg);opacity:1}
-@media (min-width:1240px){.tb .sprog{display:block;margin-right:10px}.tb .sprog>summary{padding:9px 8px;height:42px;box-sizing:border-box}.tb .fu.sprog>div{left:auto;right:0;top:54px;width:316px;box-sizing:border-box;padding:10px;background:rgba(255,248,234,.92)}}
+.sprogliste a{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;min-height:44px;padding:0 14px;border-radius:16px;font:600 17px/22px Nunito Sans,system-ui,sans-serif;color:var(--qT14181B,#14181B);text-decoration:none}
+.sprogliste a:hover{background:var(--qB4A3A1C-07,rgba(74,58,28,.07))}.sprogliste a[aria-current]{color:var(--qT00714F,#00714F);background:var(--qB00714F-1,rgba(0,113,79,.1))}.sprogliste a:focus-visible,.sprogark button:focus-visible,.sprogbund button:focus-visible{outline:3px solid var(--qD0C8165,#0C8165);outline-offset:1px}
+.tb .sprog{display:none}.tb .sprog>summary,.tb .bu .sprogbund button{display:flex;align-items:center;gap:7px;color:var(--qT5C5548,#5C5548);font:600 17px/24px Nunito Sans,system-ui,sans-serif;white-space:nowrap}
+.tb .sprog>summary::after{display:none}.tb .sprog>summary i,.tb .bu .sprogbund i{position:static;display:block;width:7px;height:7px;box-sizing:content-box;margin:0 3px;border:solid var(--qD14181B,#14181B);border-width:2px 2px 0 0;background:none;border-radius:0;transform:rotate(45deg);opacity:1}
+@media (min-width:1240px){.tb .sprog{display:block;margin-right:10px}.tb .sprog>summary{padding:9px 8px;height:42px;box-sizing:border-box}.tb .fu.sprog>div{left:auto;right:0;top:54px;width:316px;box-sizing:border-box;padding:10px;background:var(--qBFFF8EA-92,rgba(255,248,234,.92))}}
 .tb .bu>div>.sprogbund{border-top:0!important;margin:-6px 0 0;padding:0 0 8px;display:flex;justify-content:center}.tb .bu .sprogbund button{height:44px;padding:0 14px;border:0;background:none;border-radius:22px;cursor:pointer;-webkit-appearance:none;appearance:none}
-.sprogark{position:fixed;inset:auto 0 0;margin:0 auto 8px;width:calc(100% - 16px);max-width:480px;max-height:calc(100dvh - 24px);box-sizing:border-box;padding:14px 12px calc(14px + env(safe-area-inset-bottom));border:0;border-radius:28px;background:#FFF8EA;color:#14181B;box-shadow:0 0 0 .5px rgba(110,82,40,.3),0 14px 40px rgba(70,50,20,.28);overflow:auto}
-.sprogark::backdrop{background:rgba(43,38,32,.28);transition:opacity .18s}.sprogark.ud::backdrop{opacity:0}
+.sprogark{position:fixed;inset:auto 0 0;margin:0 auto 8px;width:calc(100% - 16px);max-width:480px;max-height:calc(100dvh - 24px);box-sizing:border-box;padding:14px 12px calc(14px + env(safe-area-inset-bottom));border:0;border-radius:28px;background:var(--qBFFF8EA,#FFF8EA);color:var(--qT14181B,#14181B);box-shadow:0 0 0 .5px var(--qS6E5228-3,rgba(110,82,40,.3)),0 14px 40px var(--qS463214-28,rgba(70,50,20,.28));overflow:auto}
+.sprogark::backdrop{background:var(--qM2B2620-28,rgba(43,38,32,.28));transition:opacity .18s}.sprogark.ud::backdrop{opacity:0}
 .sprogark>div{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px 14px}.sprogark h2{margin:0;font:700 19px/24px Nunito Sans,system-ui,sans-serif;letter-spacing:0;color:inherit}
 .sprogark button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:22px;color:inherit;cursor:pointer;padding:0}.sprogark .sprogliste a{min-height:48px}
 @media (prefers-reduced-motion:no-preference){.sprogark[open]:not(.ud){animation:sprogop .26s cubic-bezier(.3,.7,.2,1)}@keyframes sprogop{from{transform:translateY(110%)}}}
 .tb .sprog>summary>span,.tb .bu .sprogbund button>span{position:relative;top:1px}
 /* Sprog på computer (Mikael 30.12.2026 kl. 03.14): mindre skrift, og ingen pille bag knappen */
-@media (min-width:1240px){.tb .fu.sprog>summary,.tb .fu.sprog>summary:hover,.tb .fu.sprog[open]>summary{background:none;font-size:14px;line-height:24px;gap:6px}.tb .sprog>summary svg{width:16px;height:16px}.tb .sprog>summary i{width:6px;height:6px;margin:0 2px}.tb .sprog>summary>span{top:1px}.tb .sprog:hover>summary,.tb .sprog[open]>summary{color:#14181B}.tb .fu.sprog>div{width:272px;padding:8px}.tb .sprog .sprogliste a{font-size:15px;line-height:20px;min-height:40px;padding:0 12px;border-radius:14px}.tb .sprog .sprogliste svg{width:16px;height:16px}}
+@media (min-width:1240px){.tb .fu.sprog>summary,.tb .fu.sprog>summary:hover,.tb .fu.sprog[open]>summary{background:none;font-size:14px;line-height:24px;gap:6px}.tb .sprog>summary svg{width:16px;height:16px}.tb .sprog>summary i{width:6px;height:6px;margin:0 2px}.tb .sprog>summary>span{top:1px}.tb .sprog:hover>summary,.tb .sprog[open]>summary{color:var(--qT14181B,#14181B)}.tb .fu.sprog>div{width:272px;padding:8px}.tb .sprog .sprogliste a{font-size:15px;line-height:20px;min-height:40px;padding:0 12px;border-radius:14px}.tb .sprog .sprogliste svg{width:16px;height:16px}}
 /* Pauseknappen på filmene: ses, når musen er over filmen, når den nås med tastatur, og når filmen er sat på pause */
-.filmpause{position:absolute;right:8px;bottom:8px;z-index:9;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 0 0 .7px rgba(20,24,27,.12),0 2px 6px rgba(20,24,27,.14);color:#14181B;cursor:pointer;opacity:0;transition:opacity .2s}
-.filmpause.paa,.filmpause:focus-visible{opacity:1}@media (hover:hover){.film:hover>.filmpause{opacity:1}}.filmpause:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
+.filmpause{position:absolute;right:8px;bottom:8px;z-index:9;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:18px;background:var(--qBFFFFFF-78,rgba(255,255,255,.78));box-shadow:0 0 0 .7px var(--qS14181B-12,rgba(20,24,27,.12)),0 2px 6px var(--qS14181B-14,rgba(20,24,27,.14));color:var(--qT14181B,#14181B);cursor:pointer;opacity:0;transition:opacity .2s}
+.filmpause.paa,.filmpause:focus-visible{opacity:1}@media (hover:hover){.film:hover>.filmpause{opacity:1}}.filmpause:focus-visible{outline:3px solid var(--qD0C8165,#0C8165);outline-offset:2px}
 /* Afsnittet til virksomheder (Mikael 30.12.2026): overskriften står altid på to faste linjer, og de to veje videre er to ens knapper */
 .fv .enigs h2 span{display:block;white-space:nowrap}
 .fv .sec.enigs>.wrap.tx>p.erhverv{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;line-height:24px}@media (max-width:759px){.fv .sec.enigs>.wrap.tx>p.erhverv{justify-content:center}}
 @media (min-width:760px){.fv .sec.enigs>.wrap.tx>p.erhverv{grid-row:3}}
-.fv .enigs .erhverv a{color:#14181B;text-decoration:none;white-space:nowrap;letter-spacing:0}
-.fv .enigs .erhverv .kn1{display:flex;align-items:center;height:50px;box-sizing:border-box;padding:2px 26px 0;border-radius:25px;font:700 17px/24px Nunito Sans,system-ui,sans-serif;background:rgba(255,255,255,.5);box-shadow:0 0 0 .7px rgba(20,60,46,.1),0 1px 0 .2px rgba(20,60,46,.12),0 2px 4px rgba(20,60,46,.1),0 5px 12px rgba(20,60,46,.14)}
+.fv .enigs .erhverv a{color:var(--qT14181B,#14181B);text-decoration:none;white-space:nowrap;letter-spacing:0}
+.fv .enigs .erhverv .kn1{display:flex;align-items:center;height:50px;box-sizing:border-box;padding:2px 26px 0;border-radius:25px;font:700 17px/24px Nunito Sans,system-ui,sans-serif;background:var(--qBFFFFFF-5,rgba(255,255,255,.5));box-shadow:0 0 0 .7px var(--qS143C2E-1,rgba(20,60,46,.1)),0 1px 0 .2px var(--qS143C2E-12,rgba(20,60,46,.12)),0 2px 4px var(--qS143C2E-1,rgba(20,60,46,.1)),0 5px 12px var(--qS143C2E-14,rgba(20,60,46,.14))}
 
-.fv .enigs .erhverv a:focus-visible{outline:3px solid #0C8165;outline-offset:3px;border-radius:25px}.fv .enigs .erhverv .kn1:active{translate:0 1px}
+.fv .enigs .erhverv a:focus-visible{outline:3px solid var(--qD0C8165,#0C8165);outline-offset:3px;border-radius:25px}.fv .enigs .erhverv .kn1:active{translate:0 1px}
 /* "DA" har samme grundlinje som "Log ind", og hele sprogknappen er nedtonet (Mikael 30.12.2026 kl. 03.26). Farven har mindst 4,5:1 på den sandfarvede bjælke */
-@media (min-width:1240px){.tb .fu.sprog>summary{color:#70685A;font-weight:500}.tb .sprog>summary>*{translate:0 1px}.tb .sprog>summary i{border-color:currentColor;border-width:1.6px 1.6px 0 0}.tb .sprog>summary svg{stroke-width:1.6}}
+@media (min-width:1240px){.tb .fu.sprog>summary{color:var(--qT70685A,#70685A);font-weight:500}.tb .sprog>summary>*{translate:0 1px}.tb .sprog>summary i{border-color:currentColor;border-width:1.6px 1.6px 0 0}.tb .sprog>summary svg{stroke-width:1.6}}
 @media (min-width:1240px){.tb .sprog>summary>i{translate:0 .5px}}
 @media (max-width:365px){.fv .sec.enigs h2{font-size:33px}}@media (min-width:760px) and (max-width:819px){.fv .sec.enigs h2{font-size:42px}}
 
@@ -148,12 +148,12 @@
 /* iPhone: Safari viser sidens grundfarve bag statuslinjen og sin bjælke forneden. Grundfarven er den samme som øverst i baggrunden, og nederst toner baggrunden over i den, så der ikke er en kant (30.12.2026) */
 @supports (-webkit-touch-callout:none){.lag::after{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(rgba(var(--kant,244,235,221),0),rgb(var(--kant,244,235,221)))}}
 /* Skriften er større, kraftigere og mørkere, og baggrunden i toppen er varmere (Mikael 30.12.2026; farven er honning) */
-body .fv .forrest .te h1{font-family:Nunito Sans,sans-serif;font-weight:800}body .fv .forrest .te p{font-weight:600;color:#2B2722}
-.fv .sec .tx>p,.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-weight:600;color:#2B2722}
+body .fv .forrest .te h1{font-family:Nunito Sans,sans-serif;font-weight:800}body .fv .forrest .te p{font-weight:600;color:var(--qT2B2722,#2B2722)}
+.fv .sec .tx>p,.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-weight:600;color:var(--qT2B2722,#2B2722)}
 @media (max-width:759px){body .fv .forrest .te p{font-size:19px;line-height:27px}.fv .sec .tx>p{font-size:19.5px;line-height:1.42}.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-size:4.7cqw;white-space:normal;text-wrap:balance}body .forrest small{margin-top:18px}html[lang=en] body .fv .forrest .te h1{font-size:min(12.7vw,64px)}}
 @media (max-width:389px){body .fv .forrest .te p{font-size:17.5px;line-height:25px}}
 @media (min-width:760px) and (max-width:1049px){body .fv .forrest .te p{font-size:20px;line-height:28px;max-width:400px}}
 /* Linjen om kalenderadgang nederst på forsiden, af hensyn til Googles godkendelse (Mikael 30.12.2026) */
 .fv .sec .wrap>p.foot.kalinfo{max-width:36em;margin-left:auto;margin-right:auto;text-wrap:balance}.fv .sec .wrap>p.foot.kalinfo+.foot{margin-top:12px}
 /* Exekio med tagline nederst på siden (Mikael 30.12.2026). Taglinen er en del af logofilen og står midt under navnet */
-.exekio{display:flex;flex-direction:column;align-items:center;width:max-content;margin:22px auto 0}.exekio span{font:400 11px/15px Nunito Sans,sans-serif;color:#5C5548;margin-bottom:5px;letter-spacing:0}.exekio img{display:block;width:70px;height:auto}.bund .bredde>.exekio{margin:0 calc(100% - 100px) 10px 0}
+.exekio,.fv a.exekio{text-decoration:none;color:inherit}.exekio{display:flex;flex-direction:column;align-items:center;width:max-content;margin:22px auto 0}.exekio span{font:400 11px/15px Nunito Sans,sans-serif;color:var(--qT5C5548,#5C5548);margin-bottom:5px;letter-spacing:0}.exekio img{display:block;width:70px;height:auto}.bund .bredde>.exekio{margin:0 calc(100% - 100px) 10px 0}

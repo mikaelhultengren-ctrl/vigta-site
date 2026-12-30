@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const LYSE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'},MOERKE={himmel:'#17323F',lys:'#14191C',sand:'#1F1A13',vendt:'#3A2A12',groen:'#14271F',varm:'#321F14',creme:'#161514',moerk:'#2A1E18'},NAT=matchMedia('(prefers-color-scheme:dark)'),TONE={},vaelgTone=()=>Object.assign(TONE,NAT.matches?MOERKE:LYSE);vaelgTone();NAT.addEventListener('change',()=>{vaelgTone();skift(ram.dataset.farve)});
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
@@ -45,7 +45,7 @@ const y=Math.sin(Math.PI*P(t,a+1.2,.3));fra.style.transform=`scale(${1-.12*y})`;
 const x0=v.offsetLeft+fra.offsetLeft+27-(ug.offsetLeft+r.offsetLeft+sm.parentNode.offsetLeft+12),y0=v.offsetTop+fra.offsetTop+27-(ug.offsetTop+r.offsetTop+sm.parentNode.offsetTop+sm.offsetTop+12);
 im.style.opacity=t>=a+1.45?1:0;im.style.transform=f<1?`translate(${x0*(1-f)}px,${y0*(1-f)}px) scale(${1+1.25*(1-f)})`:'';em.style.transform=`translateX(${-31*(1-blød(P(t,a+1.45,.4)))}px)`}),6.3,.55)}
 // fluebenet: Jens klarer opgaven, og det ses hos Anne
-{const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(221,241,211,${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
+{const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(${NAT.matches?'46,84,62':'221,241,211'},${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
 // sedlen: fotoet af køleskabet, tæt på sedlen, billedet tages, ordene findes, og de bliver til to aftaler og en opgave
 {const k=$('#brev'),b=k.parentNode,[tx,ty,cx,cy,Z]=k.dataset.m.split(',').map(Number),vid=$('.vid',k),naer=$('.naer',k),em=$$('em',k),kam=$('.kam',k),bl=$('.blitz',k),fu=$$('.fund',b);vid.style.transformOrigin=tx+'px '+ty+'px';naer.style.transformOrigin=cx+'px '+cy+'px';
 kør('brev',b,t=>{const p=blød(P(t,1,1.2))*(1-blød(P(t,5.5,.9))),s=Z**p;vid.style.transform=`translate(${(cx-tx)*p}px,${(cy-ty)*p}px) scale(${s})`;naer.style.transform=`translate(${(tx-cx)*(1-p)}px,${(ty-cy)*(1-p)}px) scale(${s/Z})`;naer.style.opacity=t<5.3?P(p,.62,.3):1-P(t,5.3,.25);
