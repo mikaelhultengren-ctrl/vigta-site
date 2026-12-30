@@ -93,8 +93,8 @@
 @media (min-width:760px) and (max-width:1239px){.tb .fan{display:none}.tb .navn{margin-right:auto}.tb .bu{display:block}.tb .bu>div{top:82px}}
 /* Rullegardinerne åbner, når musen rører menupunktet (links.js). Feltet over listen holder den åben på vej ned. Bjælken kommer kun frem, når siden er rullet ned (Mikael 30.12.2026) */
 .tb .fu>div::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
-/* Platforme: tekst på telefonen, ikoner midt under "Prøv gratis" på tablet og computer (Mikael 30.12.2026). Hvert ikon er skåret til sin egen bredde, så rækken er midt for øjet */
-.plfikon{display:none}@media (min-width:760px){.plftekst{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.plfikon{display:flex;justify-content:center;align-items:center;gap:18px}.plfikon svg{display:block;overflow:visible;flex:none;fill:none;stroke:#5C5548;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.fv .sec.top.nytop .in .pr{width:max-content}.fv .sec.top.nytop .in .paa{margin-top:18px}}
+/* Platforme: fire ikoner i alle bredder, teksten læses kun op (Mikael 30.12.2026). Hvert ikon er skåret til sin egen bredde, så rækken er midt for øjet */
+.plftekst{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.plfikon{display:flex;justify-content:center;align-items:center;gap:18px}.plfikon svg{display:block;overflow:visible;flex:none;fill:none;stroke:#4A3F30;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media (min-width:760px){.fv .sec.top.nytop .in .pr{width:max-content}.fv .sec.top.nytop .in .paa{margin-top:18px}}
 
 /* "Log ind" i bjælken (Mikael 30.12.2026, valg 4a): lys flade, svag kant og lidt skygge. Fladen er altid gennemsigtig, også når siden er rullet */
 .tb .logind{display:none}@media (min-width:760px){.tb .logind{display:flex;align-items:center;gap:11px;height:42px;padding:1px 17.25px 0 18px;border-radius:21px;margin-right:14px;box-sizing:border-box;font-weight:700;font-size:16px;line-height:42px;white-space:nowrap;color:#14181B;text-decoration:none;position:relative;background:rgba(255,255,255,.34);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}.tb .logind img{height:12px;width:16px;display:block;margin-top:-1px}.tb .logind:active{translate:0 1px}}
@@ -147,3 +147,9 @@
 .fv .enigs .nysaet{display:block;margin-top:12px;text-wrap:inherit}
 /* iPhone: Safari viser sidens grundfarve bag statuslinjen og sin bjælke forneden. Grundfarven er den samme som øverst i baggrunden, og nederst toner baggrunden over i den, så der ikke er en kant (30.12.2026) */
 @supports (-webkit-touch-callout:none){.lag::after{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(rgba(var(--kant,244,235,221),0),rgb(var(--kant,244,235,221)))}}
+/* Skriften er større, kraftigere og mørkere, og baggrunden i toppen er varmere (Mikael 30.12.2026, valg B) */
+body .fv .forrest .te h1{font-family:Nunito Sans,sans-serif;font-weight:800}body .fv .forrest .te p{font-weight:600;color:#2B2722}
+.fv .sec .tx>p,.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-weight:600;color:#2B2722}
+@media (max-width:759px){body .fv .forrest .te p{font-size:19px;line-height:27px}.fv .sec .tx>p{font-size:19.5px;line-height:1.42}.fv .sec.top .in .ru,.fv .sec.top.nytop .in .ru{font-size:4.7cqw;white-space:normal;text-wrap:balance}body .forrest small{margin-top:18px}html[lang=en] body .fv .forrest .te h1{font-size:min(12.7vw,64px)}}
+@media (max-width:389px){body .fv .forrest .te p{font-size:17.5px;line-height:25px}}
+@media (min-width:760px) and (max-width:1049px){body .fv .forrest .te p{font-size:20px;line-height:28px;max-width:400px}}
