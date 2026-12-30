@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 30.12.2026 kl. 17.08: varmere sand i toppen, ikoner på telefonen, kraftigere skrift og linjen om kalenderadgang er udgivet på dansk og engelsk (PR 32, main `4f4e62b`). Tilbage igen: revert; main før var `d6ac126`.
 - 2026-12-30 14.32: Hele siden er udgivet på engelsk (PR 31, main d6ac126) med 150 godkendte tekstrettelser. Samme udgivelse: iPhone har samme farve bag statuslinjen som øverst på siden (PR 30).
 - 2026-12-30 10.36: **Personnavnet er fjernet fra `/test/`** (PR 29, main `99d1963`, Mikaels ja kl. 10.35). Kontrolleret live. Tilbage igen: revert af fletningen; main før var `9b4851e`.
 - 2026-12-30 10.35: **Vilkårenes punkt 2, andet afsnit, er ændret på ti sprog** (PR 28, main `9b4851e`, Mikaels ja kl. 10.29 til den konkrete tekst). Alle 12 filer er ens live. Oversættelserne er ikke læst af en indfødt. Tilbage igen: revert af fletningen; main før var `cf78502`.
