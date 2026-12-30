@@ -103,3 +103,6 @@
 .tb .bu .logbund a{display:flex;align-items:center;gap:11px;height:42px;padding:1px 19.25px 0 20px;border-radius:21px;box-sizing:border-box;font-weight:700;font-size:16px;line-height:42px;white-space:nowrap;color:#14181B;background:rgba(255,255,255,.42);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}
 .tb .bu .logbund a:active{translate:0 1px}.tb .bu .logbund img{width:16px;height:12px;display:block;margin-top:-1px}
 @media (min-width:760px){.tb .bu .logbund{display:none}}
+/* "Prøv gratis" under teksten i toppen har samme flade, kant og skygge som "Log ind" i bjælken (Mikael 30.12.2026). Knappen i bjælken er uændret */
+.forrest .knf .kn,.fv .sec.top.nytop .pr .btn.proev{background:rgba(255,255,255,.34);box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 2px 4px rgba(74,58,28,.1),0 5px 12px rgba(74,58,28,.14)}
+.forrest .knf .kn:active{translate:0 1px;box-shadow:0 0 0 .7px rgba(74,58,28,.09),0 1px 0 .2px rgba(74,58,28,.1),0 1px 3px rgba(74,58,28,.14)}
