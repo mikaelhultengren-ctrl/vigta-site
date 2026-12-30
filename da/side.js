@@ -36,9 +36,20 @@ const l=blød(P(t,LISTE,.45)),o=blød(P(t,LISTE+.75,.75)),q=P(t,LISTE+1.35,.35);
 raekker.forEach((e,j)=>e.style.transform=`translateY(${(j<2?j:j+o)*54}px)`);
 lo.style.opacity=P(t,LISTE+.12,.14);const s=1.1-.1*o-.02*Math.sin(q*Math.PI),k=l*(1-blød(q));lo.style.transform=`translateY(${-64+172*o}px) scale(${s})`;lo.style.boxShadow=k>.01?`0 0 0 .5px rgba(20,24,27,${.08*k}),0 12px 28px rgba(20,24,27,${.24*k})`:''};
 
-// hver scene kører én gang, når den er kommet til syne, og bliver stående på det sidste billede
-const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const io=new IntersectionObserver(l=>{if(!l.at(-1).isIntersecting)return;io.disconnect();let t0;const del1=e.closest('.sec>.wrap>*'),trin=n=>{if(del1&&(del1.classList.contains('toner')||n<(del1.klar||0))){requestAnimationFrame(trin);return}t0??=n;const t=Math.min((n-t0)/1000,slut);if(!window.stopScener)male(t);if(t<slut)requestAnimationFrame(trin)};requestAnimationFrame(trin)},{threshold:del});io.observe(e)};
+// hver scene kører i ring, mens den kan ses. Den stopper, når man ruller væk, og fortsætter samme sted, når man kommer tilbage (Mikael 30.12.2026).
+// Sidste billede står i HVIL sekunder, og så toner scenen ud og begynder forfra. Tryk på scenen, eller brug knappen, for at sætte den på pause
+const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches,HVIL=2.6,TON=.3;
+const scene=(e,male,slut,del)=>{if(rolig){male(slut);return}male(0);const del1=e.closest('.sec>.wrap>*'),flade=del1||e;let ses=false,pause=false,tid=0,sidst=0,ur=0,ton=0,faerdig=false;
+const trin=n=>{ur=0;if(!ses||pause||faerdig)return;if(del1&&(del1.classList.contains('toner')||n<(del1.klar||0))){sidst=0;ur=requestAnimationFrame(trin);return}
+if(sidst)tid+=Math.min(.1,(n-sidst)/1000);sidst=n;const ud=slut+HVIL;if(tid>=ud+TON){tid=0;ton=1}
+if(!window.stopScener){if(tid<=slut||tid>=ud||ton===1)faerdig=male(Math.min(tid,slut))==='stop';if(faerdig){flade.style.opacity='';return}
+if(tid>=ud)flade.style.opacity=1-(tid-ud)/TON;else if(ton){flade.style.opacity=tid<TON?tid/TON:'';if(tid>=TON)ton=0}}
+ur=requestAnimationFrame(trin)};
+const start=()=>{if(!ur&&ses&&!pause&&!faerdig){sidst=0;ur=requestAnimationFrame(trin)}};
+new IntersectionObserver(l=>{const r=l.at(-1);if(r.intersectionRatio>=del)ses=true;else if(r.intersectionRatio<Math.min(.25,del/2))ses=false;start()},{threshold:[0,Math.min(.25,del/2),del]}).observe(e);
+const k=document.createElement('button');k.type='button';k.className='filmpause';const vis=()=>{k.setAttribute('aria-label',pause?'Afspil filmen':'Sæt filmen på pause');k.classList.toggle('paa',pause);k.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${pause?'M7 4.500v15l12-7.500z" fill="currentColor':'M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round'}"/></svg>`};vis();
+if(getComputedStyle(flade).position==='static')flade.style.position='relative';flade.classList.add('film');flade.append(k);
+flade.addEventListener('click',h=>{if(faerdig||(h.target.closest('a,button,input,.gr')&&!k.contains(h.target)))return;pause=!pause;vis();start()})};
 scene(boks.querySelector('.kort'),male,SLUT,.55);
 
 // "Sig det højt": ordene skrives, mens han taler, med pauser hvor han tænker sig om
