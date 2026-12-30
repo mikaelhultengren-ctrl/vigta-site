@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 2026-12-30 09.30: **Ny menu, ny film, Deling og Vejledninger udgivet** (PR 27, main `cf78502`, Mikaels ja kl. 09.22). Samler `mikael-menu` og `mikael-navn`: sprogvalg, Log ind, Nunito Sans, logo i Montserrat, og Exekio som navn i privatlivspolitik og vilkår på ti sprog. Alle 79 filer er ens live. Tilbage igen: revert af fletningen; main før var `35363e0`.
 - 29.12.2026 · Ny top på den danske forside med to telefoner og film, og sandfarven #F4EBDD på alle danske sider, udgivet efter Mikaels ja (PR 26, `35363e0`).
 - 29.12.2026 · Andet afsnit begynder med himmelblå på de ni danske sider, og det tredje er sand (på Prioritering er det tredje stadig grønt), udgivet efter Mikaels ja (PR 25, `851cf6e`).
 - 29.12.2026 · Ny side `/da/flyt-til-vigta/` og menupunktet, og telefonen i "Vurdér og prioritér sammen på arbejde" er lige så lille som de andre på mobil, udgivet efter Mikaels ja (PR 24, `859c397`). På arbejde er ikke udgivet.
