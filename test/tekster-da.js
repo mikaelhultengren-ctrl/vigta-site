@@ -1,6 +1,6 @@
 /* vigta.app/test · testskemaernes tekster på dansk (spor H, 14.10.26).
  *
- * KILDE: claude/vigta-testskemaer-tekster-2026-10-14.md (Mikaels testermateriale). Samtykket og spørgsmålene står
+ * KILDE: claude/vigta-testskemaer-tekster-2026-10-14.md. Samtykket og spørgsmålene står
  * ORDRET - ret dem ikke her, ret kilden og kopiér igen (prøven tests/hjemmeside/testskemaer.test.ts holder dem op mod
  * kilden). Tekster markeret EGEN er skrevet af spor H, fordi kilden ikke har dem (knapper, fejl, status); de står i
  * meldingen.
@@ -11,7 +11,7 @@ window.VIGTA_TEST_TEKSTER = window.VIGTA_TEST_TEKSTER || {};
 window.VIGTA_TEST_TEKSTER.da = {
   samtykke: {
     titel: 'Samtykke til at deltage i testen af Vigta',
-    indledning: 'Testen køres af Exekio (CVR 46387376) ved Mikael Hultengren. Formålet er at forbedre Vigta før lanceringen 8. december 2026.',
+    indledning: 'Testen køres af Exekio (CVR 46387376). Formålet er at forbedre Vigta før lanceringen 8. december 2026.',
     afsnit: [
       { titel: 'Det indsamler vi', punkter: [
         'Dit navn og din e-mail, så vi kan sende dig appen og skemaerne',
@@ -133,7 +133,7 @@ window.VIGTA_TEST_TEKSTER.da = {
   manglerSamtykke: 'Udfyld først det korte skema med samtykket.',
   tilMini: 'Gå til det korte skema',
   /* fejl (2.4 i prompten - ordret, undtagen "hentFejl" og felt-teksterne) */
-  linketVirkerIkke: 'Linket virker ikke. Skriv til Mikael, så får du et nyt.',
+  linketVirkerIkke: 'Linket virker ikke. Skriv til support@vigta.app, så får du et nyt.',
   ikkeGemt: 'Svaret blev ikke gemt. Prøv igen om lidt.',
   hentFejl: 'Skemaet kunne ikke hentes. Prøv igen om lidt.',             // EGEN: GET fejler på net eller server
   lukket: 'Skemaet er lukket. Tak for din hjælp.',
