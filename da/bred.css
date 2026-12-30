@@ -130,14 +130,14 @@
 /* Pauseknappen på filmene: ses, når musen er over filmen, når den nås med tastatur, og når filmen er sat på pause */
 .filmpause{position:absolute;right:8px;bottom:8px;z-index:9;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 0 0 .7px rgba(20,24,27,.12),0 2px 6px rgba(20,24,27,.14);color:#14181B;cursor:pointer;opacity:0;transition:opacity .2s}
 .filmpause.paa,.filmpause:focus-visible{opacity:1}@media (hover:hover){.film:hover>.filmpause{opacity:1}}.filmpause:focus-visible{outline:3px solid #0C8165;outline-offset:2px}
-/* Afsnittet til virksomheder (Mikael 30.12.2026): overskriften står altid på to faste linjer, og de to veje videre er en knap og et link med pil */
+/* Afsnittet til virksomheder (Mikael 30.12.2026): overskriften står altid på to faste linjer, og de to veje videre er to ens knapper */
 .fv .enigs h2 span{display:block;white-space:nowrap}
-.fv .sec.enigs>.wrap.tx>p.erhverv{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;line-height:24px}@media (max-width:759px){.fv .sec.enigs>.wrap.tx>p.erhverv{justify-content:center}}
+.fv .sec.enigs>.wrap.tx>p.erhverv{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;line-height:24px}@media (max-width:759px){.fv .sec.enigs>.wrap.tx>p.erhverv{justify-content:center}}
 @media (min-width:760px){.fv .sec.enigs>.wrap.tx>p.erhverv{grid-row:3}}
 .fv .enigs .erhverv a{color:#14181B;text-decoration:none;white-space:nowrap;letter-spacing:0}
 .fv .enigs .erhverv .kn1{display:flex;align-items:center;height:50px;box-sizing:border-box;padding:2px 26px 0;border-radius:25px;font:700 17px/24px Nunito Sans,system-ui,sans-serif;background:rgba(255,255,255,.5);box-shadow:0 0 0 .7px rgba(20,60,46,.1),0 1px 0 .2px rgba(20,60,46,.12),0 2px 4px rgba(20,60,46,.1),0 5px 12px rgba(20,60,46,.14)}
-.fv .enigs .erhverv .li1{display:flex;align-items:center;min-height:44px;font:600 17px/24px Nunito Sans,system-ui,sans-serif}.fv .enigs .erhverv .li1::after{content:"";width:7px;height:7px;margin:1px 0 0 9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:translate .18s}
-.fv .enigs .erhverv .li1:hover{color:#00714F}.fv .enigs .erhverv .li1:hover::after{translate:3px 0}.fv .enigs .erhverv a:focus-visible{outline:3px solid #0C8165;outline-offset:3px;border-radius:25px}.fv .enigs .erhverv .kn1:active{translate:0 1px}
+
+.fv .enigs .erhverv a:focus-visible{outline:3px solid #0C8165;outline-offset:3px;border-radius:25px}.fv .enigs .erhverv .kn1:active{translate:0 1px}
 /* "DA" har samme grundlinje som "Log ind", og hele sprogknappen er nedtonet (Mikael 30.12.2026 kl. 03.26). Farven har mindst 4,5:1 på den sandfarvede bjælke */
 @media (min-width:1240px){.tb .fu.sprog>summary{color:#70685A;font-weight:500}.tb .sprog>summary>*{translate:0 1px}.tb .sprog>summary i{border-color:currentColor;border-width:1.6px 1.6px 0 0}.tb .sprog>summary svg{stroke-width:1.6}}
 @media (min-width:1240px){.tb .sprog>summary>i{translate:0 .5px}}
