@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 2026-12-30 14.32: Hele siden er udgivet på engelsk (PR 31, main d6ac126) med 150 godkendte tekstrettelser. Samme udgivelse: iPhone har samme farve bag statuslinjen som øverst på siden (PR 30).
 - 2026-12-30 10.36: **Personnavnet er fjernet fra `/test/`** (PR 29, main `99d1963`, Mikaels ja kl. 10.35). Kontrolleret live. Tilbage igen: revert af fletningen; main før var `9b4851e`.
 - 2026-12-30 10.35: **Vilkårenes punkt 2, andet afsnit, er ændret på ti sprog** (PR 28, main `9b4851e`, Mikaels ja kl. 10.29 til den konkrete tekst). Alle 12 filer er ens live. Oversættelserne er ikke læst af en indfødt. Tilbage igen: revert af fletningen; main før var `cf78502`.
 - 2026-12-30 09.30: **Ny menu, ny film, Deling og Vejledninger udgivet** (PR 27, main `cf78502`, Mikaels ja kl. 09.22). Samler `mikael-menu` og `mikael-navn`: sprogvalg, Log ind, Nunito Sans, logo i Montserrat, og Exekio som navn i privatlivspolitik og vilkår på ti sprog. Alle 79 filer er ens live. Tilbage igen: revert af fletningen; main før var `35363e0`.
