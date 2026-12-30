@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const LYSE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'},MOERKE={himmel:'#17323F',lys:'#14191C',sand:'#1F1A13',vendt:'#3A2A12',groen:'#14271F',varm:'#321F14',creme:'#161514',moerk:'#2A1E18'},NAT=matchMedia('(prefers-color-scheme:dark)'),TONE={},vaelgTone=()=>Object.assign(TONE,NAT.matches?MOERKE:LYSE);vaelgTone();NAT.addEventListener('change',()=>{vaelgTone();skift(ram.dataset.farve)});
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
@@ -38,7 +38,7 @@ const klaret=(r,f)=>{$('i svg',r).style.opacity=f;$('span',r).style.opacity=1-.5
 // toppen: kortet vokser ud af telefonen, og én opgave er klaret
 {const k=$('#topkort'),r=$$('.op2',k);kør('top',k.parentNode,t=>{const v=P(t,.6,.6);k.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';k.style.opacity=P(t,.6,.12);klaret(r[0],blød(P(t,2.3,.35)))},2.8,.5)}
 // fluebenet: Jens klarer opgaven, og det ses hos Anne
-{const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(221,241,211,${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
+{const k=$('#begge'),r=$$('.tag1',k),b=$$('.kk',k);kør('begge',k,t=>r.forEach((e,n)=>{const a=1.3+n*.9,f=blød(P(t,a,.35));klaret(e,f);e.style.background=`rgba(${NAT.matches?'46,84,62':'221,241,211'},${f*(1-P(t,a+.9,.6))})`;$('i',e).style.transform=`scale(${1+.25*Math.sin(Math.PI*P(t,a,.4))})`}),4,.6)}
 // gymnastiktøj: den faste opgave, og beskeden aftenen før hos den, der har den
 {const s=$('#gym'),k=$('.fk2',s),l=$$('.li3',k),la=$('.laas',s),m=$('.besk',s),h=$('.hvis',s);kør('gym',s,t=>{l.forEach((e,n)=>e.style.opacity=P(t,.8+n*.8,.35));const u=blød(P(t,4,.45));k.style.opacity=1-u;la.style.opacity=blød(P(t,4.2,.6));h.style.opacity=P(t,4.6,.3);
 const f=P(t,5.4,.6);m.style.opacity=P(t,5.4,.2);m.style.transform=f<1?`translateY(${-40*(1-spring(f))}px) scale(${.92+.08*spring(f)})`:''},6.2,.6)}

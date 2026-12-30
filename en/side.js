@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',vendt:'#FAE1BB',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const LYSE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',vendt:'#FAE1BB',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'},MOERKE={himmel:'#17323F',lys:'#14191C',sand:'#1F1A13',vendt:'#3A2A12',groen:'#14271F',varm:'#321F14',creme:'#161514',moerk:'#2A1E18'},NAT=matchMedia('(prefers-color-scheme:dark)'),TONE={},vaelgTone=()=>Object.assign(TONE,NAT.matches?MOERKE:LYSE);vaelgTone();NAT.addEventListener('change',()=>{vaelgTone();skift(ram.dataset.farve)});
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
@@ -19,12 +19,12 @@ addEventListener('scroll',bed,{passive:true});addEventListener('resize',bed);far
 
 // de tre buer: samme form, farver og regler som i appen
 const CX=531.44,CY=891.01,RAD=[439.99,375.99,311.99],TB=34,FOD=[.3286,.3873,.4726],NAVN=['Importance','Effort','Consequence'],NX=[-3,0,4];
-const FARVE=[['#F6CDA8','#D0783E','#8C431A'],['#D9DFA6','#8E9A3C','#4F5A17'],['#DDBFD6','#C596BB','#5A2751','#A968A0']];
+const FARVE=[['var(--qAF6CDA8,#F6CDA8)','var(--qAD0783E,#D0783E)','var(--qA8C431A,#8C431A)'],['var(--qAD9DFA6,#D9DFA6)','var(--qA8E9A3C,#8E9A3C)','var(--qA4F5A17,#4F5A17)'],['var(--qADDBFD6,#DDBFD6)','var(--qAC596BB,#C596BB)','var(--qA5A2751,#5A2751)','var(--qAA968A0,#A968A0)']];
 const topV=r=>Math.acos(13.0154/r)-.62832,pkt=(r,a)=>[CX-r*Math.cos(a),CY-r*Math.sin(a)],p2=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
 const bue=(k,f)=>{if(f<=.004)return'';const r=RAD[k],I=r-TB/2,O=r+TB/2,am=FOD[k],tm=topV(r),e=am+(tm-am)*Math.min(f,1),w=Math.max(0,Math.min(1,(f-.8)/.2)),i=e+w*(topV(I)-tm),o=e+w*(topV(O)-tm);return`M${p2(pkt(O,am))}A${O} ${O} 0 0 1 ${p2(pkt(O,o))}L${p2(pkt(I,i))}A${I} ${I} 0 0 0 ${p2(pkt(I,am))}A17 17 0 0 1 ${p2(pkt(O,am))}Z`};
 const boks=document.querySelector('.buer'),svg=boks.querySelector('.kort>svg'),svar=[...boks.querySelectorAll('.res0 span')];
 svg.innerHTML='<defs>'+RAD.map((r,k)=>{const a=pkt(r,FOD[k]),b=pkt(r,topV(r)),c=FARVE[k];return`<linearGradient id="bg${k}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/>${c[3]?`<stop offset=".86" stop-color="${c[3]}"/>`:''}<stop offset="1" stop-color="${c[2]}"/></linearGradient>`}).join('')+'</defs>'
- +RAD.map((r,k)=>{const f=pkt(r,FOD[k]),q=r-5;return`<path d="${bue(k,1)}" fill="rgba(20,24,27,.07)"/><path class="fy" fill="url(#bg${k})"/><path id="bn${k}" d="M${p2(pkt(q,FOD[k]+.012))}A${q} ${q} 0 0 1 ${p2(pkt(q,topV(r)+.08))}" fill="none"/><text font-size="17.5" font-weight="800" dy="1.7"><textPath href="#bn${k}">${NAVN[k]}</textPath></text><text class="or" x="${f[0]+NX[k]}" y="789" text-anchor="middle" font-size="15" font-weight="700"></text>`}).join('');
+ +RAD.map((r,k)=>{const f=pkt(r,FOD[k]),q=r-5;return`<path d="${bue(k,1)}" fill="var(--qF14181B-07,rgba(20,24,27,.07))"/><path class="fy" fill="url(#bg${k})"/><path id="bn${k}" d="M${p2(pkt(q,FOD[k]+.012))}A${q} ${q} 0 0 1 ${p2(pkt(q,topV(r)+.08))}" fill="none"/><text font-size="17.5" font-weight="800" dy="1.7"><textPath href="#bn${k}">${NAVN[k]}</textPath></text><text class="or" x="${f[0]+NX[k]}" y="789" text-anchor="middle" font-size="15" font-weight="700"></text>`}).join('');
 const fy=[...svg.querySelectorAll('.fy')],or=[...svg.querySelectorAll('.or')],blød=x=>x<.5?4*x**3:1-(2-2*x)**3/2,P=(t,a,d)=>Math.max(0,Math.min(1,(t-a)/d));
 // tre opgaver vurderes efter hinanden, og så ordnes listen. Kategorierne er regnet med appens egen regel
 const OPG=[{n:'Pay the tax bill',f:[.7,.3,1],o:['High','Low','Very high'],r:[2,3],a:0,s:[.5,1.8,3.1],d:.9},{n:'Plan summer trip',f:[.7,.7,.5],o:['High','High','Medium'],r:[4,4],a:5.2,s:[.4,1.1,1.8],d:.7}],LISTE=8.7,SLUT=10.9;
@@ -72,11 +72,11 @@ const tildel=t=>{const frem=blød(P(t,1.5,.6))-blød(P(t,5.75,.6)),ind=blød(P(t
 kort.style.transform=frem?`scale(${1+.24*frem})`:'';kort.style.zIndex=frem&&t<5.35?5:'';bag.style.opacity=1-.62*frem;const n=1-.72*ind*(1-ud);andre.forEach(e=>e.style.opacity=n);
 pop.style.visibility=ind>0&&ud<1?'visible':'hidden';pop.style.opacity=ind*(1-ud);pop.style.transform=`scale(${.85+.15*ind})`;valgt.firstChild.style.opacity=v;valgt.lastChild.style.opacity=v;
 lille.style.cssText=f<1?`height:${2*.85*f+.12}em;margin-top:${.25*f}em;overflow:${f?'visible':'hidden'}`:'';ans.style.transform=f<1?`scale(${f})`:'';tidE.style.opacity=land;
-flade.style.background='#E9E6DF';flade.style.opacity=tryk*(1-ud);til.style.opacity=1-.65*loeft*(1-land);
+flade.style.background='var(--qBE9E6DF,#E9E6DF)';flade.style.opacity=tryk*(1-ud);til.style.opacity=1-.65*loeft*(1-land);
 kal.style.opacity=P(t,5.36,.1);[...gl.children].forEach(e=>e.style.opacity=1-P(t,5.2,.14));[...kal.children].forEach(e=>e.style.opacity=P(t,5.4,.25));sk2.style.opacity=kf;gl.style.opacity=kf<1?1:0;
 const p=sted(til),q=sted(nyE),z=1+.24*frem,mx=kort.offsetLeft,my=kort.offsetTop+kort.offsetHeight/2;p[0]=mx+(p[0]-mx)*z-loft.offsetWidth*.04;p[1]=my+(p[1]-my)*z;const s=z+.06*loeft*(1-d);
 loft.style.transform=`translate(${p[0]+(q[0]-p[0])*d}px,${p[1]+(q[1]-p[1])*d-Math.sin(d*Math.PI)*14-loft.offsetHeight/2}px) scale(${s})`;loft.style.opacity=P(t,5.45,.08)*(1-P(t,6.95,.14));loft.style.boxShadow=`0 8px 22px rgba(20,24,27,${.26*loeft*(1-P(t,6.7,.2))})`;
-nyE.style.background='#DDF1D3';nyE.style.opacity=P(t,6.85,.12);[...nyE.children].forEach(e=>e.style.opacity=P(t,7.08,.18))};
+nyE.style.background='var(--qBDDF1D3,#DDF1D3)';nyE.style.opacity=P(t,6.85,.12);[...nyE.children].forEach(e=>e.style.opacity=P(t,7.08,.18))};
 scene(kort,tildel,7.4,.8);
 
 // "Bliv enige på arbejdet": opgaven fremhæves, fem personer får hver sit kriterium og vurderer det, og opgaven lander i porteføljen
@@ -93,7 +93,7 @@ let svaret=0;kr.forEach((e,k)=>{const f=blød(P(t,2.9+k*.38,.6)),v=blød(P(t,5.5
 a.style.transform=g?`translate(${(190+k*22)*g}px,${(58-RY(k))*(1-blød(Math.min(1,P(t,2.9+k*.38,.6)*2)))}px) scale(${1-.2*g})`:'';a.style.zIndex=9-k;e.firstChild.style.opacity=1-P(f,.8,.2);e.querySelector('q').style.transform=`scaleX(${v*VAL[k]/5})`;e.querySelector('em').style.opacity=P(v,.6,.4)});
 const nu=t<5.3?'Who rates what?':svaret+' of 5 have rated';if(sta.textContent!==nu)sta.textContent=nu;const r=blød(P(t,8.5,.4));sta.style.opacity=1-P(t,8.3,.2);sta.style.transform=`scale(${1+.08*Math.sin(Math.PI*P(u,2.2,.7))})`;res.style.opacity=r;res.style.transform=`scale(${.8+.2*r})`;
 pt.style.opacity=P(t,10.6,.35);pl.forEach((e,k)=>{e.style.opacity=lis;e.style.transform=`translateY(${(k<2?k:k+tilL)*54}px)`});
-const y0=11-58+4*aab,s=1.12-.12*tilL;op.style.transform=`translateY(${y0+(108-y0)*tilL}px) scale(${s})`;op.style.width=(332/s)+'px';op.style.right='auto';op.style.boxSizing='border-box';opI.style.opacity=P(t,10.3,.3);const c=Math.sin(tilL*Math.PI);op.style.background=t>9.85&&t<10.95?'#fff':'none';op.style.boxShadow=c>.01?`0 8px 22px rgba(20,24,27,${.2*c})`:''};
+const y0=11-58+4*aab,s=1.12-.12*tilL;op.style.transform=`translateY(${y0+(108-y0)*tilL}px) scale(${s})`;op.style.width=(332/s)+'px';op.style.right='auto';op.style.boxSizing='border-box';opI.style.opacity=P(t,10.3,.3);const c=Math.sin(tilL*Math.PI);op.style.background=t>9.85&&t<10.95?'var(--qBFFFFFF,#fff)':'none';op.style.boxShadow=c>.01?`0 8px 22px rgba(20,24,27,${.2*c})`:''};
 scene(enig,enes,13.9,.6);
 window.enig={male:enes};window.buer={male};window.sig={male:skriv,slut:tid+.1};window.sam={male:tildel};
 }

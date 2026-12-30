@@ -1,7 +1,7 @@
 {
 // baggrundens farve følger det emne, man er nået til
 const ram=document.querySelector('.ram'),emner=[...document.querySelectorAll('[data-f]')],tema=document.querySelector('meta[name=theme-color]');
-const TONE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'};
+const LYSE={himmel:'#98D2ED',lys:'#F0F4F6',sand:'#F4EBDD',groen:'#C9E4D9',varm:'#F4C6A3',creme:'#FBF8F4',moerk:'#2A1E18'},MOERKE={himmel:'#17323F',lys:'#14191C',sand:'#1F1A13',vendt:'#3A2A12',groen:'#14271F',varm:'#321F14',creme:'#161514',moerk:'#2A1E18'},NAT=matchMedia('(prefers-color-scheme:dark)'),TONE={},vaelgTone=()=>Object.assign(TONE,NAT.matches?MOERKE:LYSE);vaelgTone();NAT.addEventListener('change',()=>{vaelgTone();skift(ram.dataset.farve)});
 // Først toner den nye farve ind (FT ms), og umiddelbart bagefter kommer afsnittets dele frem, én gang.
 // Hver farve er et lag, der toner ind oven på det gamle, så et skift aldrig springer, heller ikke når man ruller hurtigt eller vender om.
 const FT=420,stille=matchMedia('(prefers-reduced-motion:reduce)').matches,lag=document.querySelector('.lag'),gemt=new Set;
@@ -38,7 +38,7 @@ const klaret=(r,f)=>{$('i svg',r).style.opacity=f;$('span',r).style.opacity=1-.5
 // toppen: kortet vokser ud af telefonen, og én opgave er klaret
 {const k=$('#topkort'),r=$$('.op2',k);kør('top',k.parentNode,t=>{const v=P(t,.6,.6);k.style.transform=v<1?`scale(${Math.max(.02,spring(v))})`:'';k.style.opacity=P(t,.6,.12);klaret(r[0],blød(P(t,2.3,.35)))},2.8,.5)}
 // kalenderen: tre kilder lægger sig i samme dag
-{const k=$('#kal'),kil=$$('.kilder span',k);kør('kal',k,t=>kil.forEach((e,n)=>{const a=.7+n*1.25,v=blød(P(t,a,.35));e.style.background=`color-mix(in srgb,#DDF1D3 ${v*100}%,#fff)`;$$('.q'+n,k).forEach((x,j)=>{const f=blød(P(t,a+.2+j*.22,.6)),z=e.offsetTop+e.offsetHeight-x.parentNode.offsetTop-x.offsetTop;x.style.opacity=P(t,a+.2+j*.22,.25);x.style.transform=f<1?`translateY(${z*(1-f)}px) scale(${.7+.3*f})`:'';x.style.zIndex=f<1?3:''})}),4.8,.5)}
+{const k=$('#kal'),kil=$$('.kilder span',k);kør('kal',k,t=>kil.forEach((e,n)=>{const a=.7+n*1.25,v=blød(P(t,a,.35));e.style.background=`color-mix(in srgb,var(--qBDDF1D3,#DDF1D3) ${v*100}%,var(--qBFFFFFF,#fff))`;$$('.q'+n,k).forEach((x,j)=>{const f=blød(P(t,a+.2+j*.22,.6)),z=e.offsetTop+e.offsetHeight-x.parentNode.offsetTop-x.offsetTop;x.style.opacity=P(t,a+.2+j*.22,.25);x.style.transform=f<1?`translateY(${z*(1-f)}px) scale(${.7+.3*f})`:'';x.style.zIndex=f<1?3:''})}),4.8,.5)}
 // spørgsmålet skrives, hullet findes, og træningen lægges ind
 {const k=$('#spoerg'),b=k.parentNode,sp=$('.sp',b),p=$('p',sp),bog=[];[...p.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const c of n.data){const s=document.createElement('span');s.textContent=c;f.append(s);bog.push(s)}n.replaceWith(f)});
 const hul=$('.hul',k),tr=$('.tr2',k),kn=$('.kn2',k),kb=$$('b',kn),ov=$('.ov',k),A=1+bog.length*.05+.5;
@@ -57,5 +57,5 @@ fu.forEach((e,n)=>{const f=blød(P(t,5.6+n*.35,.75)),y1=330+n*74;e.style.top=y1+
 const skift=(l,n,f)=>l.forEach((b,i)=>b.style.opacity=i===n?Math.max(0,2*f-1):i===n-1?Math.max(0,1-2*f):0);
 kør('naa',k,t=>{klaret(r[0],blød(P(t,.8,.3)));klaret(r[3],blød(P(t,1.4,.3)));const n=blød(P(t,2.5,.5));d[0].style.opacity=1-P(t,2.5,.25);d[1].style.opacity=P(t,2.75,.25);
 const v=blød(P(t,2.75,.45));[0,3].forEach(i=>{r[i].style.opacity=1-v;M[i].forEach((b,j)=>b.style.opacity=j?0:1)});r[1].style.transform=r[2].style.transform=`translateY(${-62*v}px)`;k.style.height=(18+28+16+248-124*v)+'px';
-[1,2].forEach((i,j)=>{const a=5+j*1.2,l=M[i],g=P(t,a+.15,.3),u=P(t,2.75,.3);t<a?skift(l,1,u):skift(l,2,g);const tr=P(t,a-.15,.2)*(1-P(t,a+.4,.3));r[i].style.background=tr?`rgba(233,230,223,${tr})`:'';$('span',r[i]).style.color=`color-mix(in srgb,#777B79 ${100*u*(1-g)}%,#14181B)`})},7.2,.6)}
+[1,2].forEach((i,j)=>{const a=5+j*1.2,l=M[i],g=P(t,a+.15,.3),u=P(t,2.75,.3);t<a?skift(l,1,u):skift(l,2,g);const tr=P(t,a-.15,.2)*(1-P(t,a+.4,.3));r[i].style.background=tr?`rgba(${NAT.matches?'74,72,68':'233,230,223'},${tr})`:'';$('span',r[i]).style.color=`color-mix(in srgb,#777B79 ${100*u*(1-g)}%,var(--qT14181B,#14181B))`})},7.2,.6)}
 }
