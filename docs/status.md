@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 30.12.2026 kl. 20.38: mørkt udseende på 30 danske og engelske sider (uden `/web/`), nyt billede til "På arbejde" og link fra Exekio-logoet til exekio.com (PR 35, main `2d4914c`). Tilbage igen: revert; main før var `f7911d6`.
 - 30.12.2026 kl. 18.09: "Bare sig det højt." på den danske forside (PR 34, main `f7911d6`). Tilbage igen: revert; main før var `501393a`.
 - 30.12.2026 kl. 18.06: honningfarvet top på de to forsider, "Tasks and calendar all-in-one." på engelsk og Exekio-logo med tagline nederst på de danske og engelske sider (PR 33, main `501393a`). Tilbage igen: revert; main før var `4f4e62b`.
 - 30.12.2026 kl. 17.08: varmere sand i toppen, ikoner på telefonen, kraftigere skrift og linjen om kalenderadgang er udgivet på dansk og engelsk (PR 32, main `4f4e62b`). Tilbage igen: revert; main før var `d6ac126`.
