@@ -48,6 +48,8 @@
   <footer class="bund">
     <div class="bredde"><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="/en/delete-account/">Delete account</a><a href="/en/support/">Help</a><a href="/en/web/">Vigta on the web</a><span class="hoejre">Vigta is made by Exekio · CVR 46387376 (Denmark)</span></div>
   </footer>
-<script src="/en/links.js?v=1"></script>
+<script src="/en/links.js?v=1"></script><script>// Filmene kører i ring. En film, der er startet, stopper, når man ruller væk, og fortsætter, når man kommer tilbage. Kun én spiller ad gangen
+(()=>{const alle=[...document.querySelectorAll('video')],vaek=new Set,io=new IntersectionObserver(l=>l.forEach(r=>{const v=r.target;if(r.intersectionRatio<.25){if(!v.paused){vaek.add(v);v.pause()}}else if(r.intersectionRatio>=.5&&vaek.delete(v)&&alle.every(x=>x===v||x.paused))v.play().catch(()=>{})}),{threshold:[0,.25,.5]});
+alle.forEach(v=>{io.observe(v);v.addEventListener('play',()=>{vaek.clear();alle.forEach(x=>x!==v&&x.pause())})})})();</script>
 </body>
 </html>
