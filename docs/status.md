@@ -5,6 +5,7 @@ Grenen `pl` holder `docs/` og flettes aldrig til `main`.
 
 ## Log
 
+- 31.12.2026 kl. 08.34: pauseikonet er væk fra filmene på de danske og engelske sider, og et tryk på filmen sætter den på pause og i gang igen (PR 37, main `0b9a715`, Mikaels ja kl. 08.33). Alle 35 filer er ens live. Tilbage igen: revert; main før var `26f508a`.
 - 30.12.2026 kl. 21.13: engelske navne (Olivia, Jack, Emily) på de engelske sider og i seks billeder, seks engelske vejledningsfilm på `/en/guides/` og de seks nye danske på `/da/vejledninger/` (PR 36, main `26f508a`, Mikaels ja kl. 21.10). Alle 40 filer er ens live. Tilbage igen: revert; main før var `2d4914c`.
 - 30.12.2026 kl. 20.38: mørkt udseende på 30 danske og engelske sider (uden `/web/`), nyt billede til "På arbejde" og link fra Exekio-logoet til exekio.com (PR 35, main `2d4914c`). Tilbage igen: revert; main før var `f7911d6`.
 - 30.12.2026 kl. 18.09: "Bare sig det højt." på den danske forside (PR 34, main `f7911d6`). Tilbage igen: revert; main før var `501393a`.
