@@ -127,9 +127,9 @@
 .tb .sprog>summary>span,.tb .bu .sprogbund button>span{position:relative;top:1px}
 /* Sprog på computer (Mikael 30.12.2026 kl. 03.14): mindre skrift, og ingen pille bag knappen */
 @media (min-width:1240px){.tb .fu.sprog>summary,.tb .fu.sprog>summary:hover,.tb .fu.sprog[open]>summary{background:none;font-size:14px;line-height:24px;gap:6px}.tb .sprog>summary svg{width:16px;height:16px}.tb .sprog>summary i{width:6px;height:6px;margin:0 2px}.tb .sprog>summary>span{top:1px}.tb .sprog:hover>summary,.tb .sprog[open]>summary{color:var(--qT14181B,#14181B)}.tb .fu.sprog>div{width:272px;padding:8px}.tb .sprog .sprogliste a{font-size:15px;line-height:20px;min-height:40px;padding:0 12px;border-radius:14px}.tb .sprog .sprogliste svg{width:16px;height:16px}}
-/* Pauseknappen på filmene: ses, når musen er over filmen, når den nås med tastatur, og når filmen er sat på pause */
+/* Pauseknappen på filmene: ses kun, når den nås med tastatur. Alle andre trykker på filmen (Mikael 31.12.2026) */
 .filmpause{position:absolute;right:8px;bottom:8px;z-index:9;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:18px;background:var(--qBFFFFFF-78,rgba(255,255,255,.78));box-shadow:0 0 0 .7px var(--qS14181B-12,rgba(20,24,27,.12)),0 2px 6px var(--qS14181B-14,rgba(20,24,27,.14));color:var(--qT14181B,#14181B);cursor:pointer;opacity:0;transition:opacity .2s}
-.filmpause.paa,.filmpause:focus-visible{opacity:1}@media (hover:hover){.film:hover>.filmpause{opacity:1}}.filmpause:focus-visible{outline:3px solid var(--qD0C8165,#0C8165);outline-offset:2px}
+.filmpause:focus-visible{opacity:1}.filmpause:not(:focus-visible){pointer-events:none}.filmpause:focus-visible{outline:3px solid var(--qD0C8165,#0C8165);outline-offset:2px}
 /* Afsnittet til virksomheder (Mikael 30.12.2026): overskriften står altid på to faste linjer, og de to veje videre er to ens knapper */
 .fv .enigs h2 span{display:block;white-space:nowrap}
 .fv .sec.enigs>.wrap.tx>p.erhverv{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;line-height:24px}@media (max-width:759px){.fv .sec.enigs>.wrap.tx>p.erhverv{justify-content:center}}
